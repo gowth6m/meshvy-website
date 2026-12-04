@@ -1,8 +1,8 @@
 # Meshvy website
 
 The landing site for [Meshvy](https://github.com/gowth6m/meshvy) — a native
-macOS app for running coding agents across several repositories at once, on an
-infinite canvas.
+macOS app that connects the repositories your app is built from and has Claude
+draw how it all fits together.
 
 One page. Everything on it is drawn from the app's own README, so the site and
 the product say the same thing.
@@ -52,8 +52,9 @@ repository no node of its own, so neither does the page.
 
 ### Images
 
-`public/shots/` holds screenshots taken from the app with its own snapshot
-harness:
+`public/shots/` holds screenshots of the app. `map-overview.png` and
+`map-service.png` are the map view; the rest were taken with the app's own
+snapshot harness:
 
 ```sh
 Meshvy --snapshot out.png [--palette] [--orchestrator "task"]

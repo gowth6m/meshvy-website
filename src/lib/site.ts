@@ -1,8 +1,8 @@
 export const site = {
   name: "Meshvy",
-  tagline: "The infinite canvas for orchestrating AI agents",
+  tagline: "Connect your repos. Claude draws how your app works.",
   description:
-    "A native macOS app for running coding agents across several repositories at once. Meshvy cuts one branch across the repos you pick, checks each out side by side, and puts a real Claude Code session — with its own terminal — on every one of them.",
+    "A native macOS app that connects the repositories your app is built from and has Claude draw how it all fits together: the parts, the screens, the endpoints, the requests between repos, the outside services, and a health check — an interactive map you can ask questions of.",
   url: siteUrl(),
   author: "Gowtham Ravindrathas",
   authorUrl: "https://gowtham.io",
@@ -19,6 +19,8 @@ export const site = {
   changelog: "https://github.com/gowth6m/meshvy/blob/main/CHANGELOG.md",
   licence: "https://github.com/gowth6m/meshvy/blob/main/LICENSE",
   claudeCode: "https://claude.com/claude-code",
+  // The map engine Meshvy bundles, MIT. Credited wherever the map is.
+  floorplan: "https://github.com/gowth6m/floorplan",
   /**
    * Resolves to the newest .dmg on GitHub at request time, so the button never
    * points at a version that has been superseded. See app/download/route.ts.
@@ -26,7 +28,7 @@ export const site = {
   download: "/download",
   // The repository is public, so this needs no gh CLI and no sign-in.
   install:
-    "curl -fsSL https://raw.githubusercontent.com/gowth6m/meshvy/main/scripts/install.sh | bash",
+    "curl -fsSL https://raw.githubusercontent.com/gowth6m/meshvy/main/Scripts/install.sh | bash",
 } as const
 
 // Canonical links, the sitemap and share cards build on this. Vercel fills in

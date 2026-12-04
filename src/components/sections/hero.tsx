@@ -5,17 +5,20 @@ import { ArrowDownIcon } from "lucide-react"
 import HeroMesh from "@/components/elements/hero-mesh"
 import InstallCommand from "@/components/elements/install-command"
 import { Button } from "@/components/ui/button"
+import { latestRelease } from "@/lib/release"
 import { site } from "@/lib/site"
 
 // Set as one string and split here, so the claim stays one editable sentence
 // rather than a list of words somebody has to reassemble to read.
-const HEADLINE = "The infinite canvas for orchestrating AI agents"
+const HEADLINE = "Connect your repos. Claude draws how your app works."
 
 // 45ms a word: long enough to read as a sequence, short enough that the whole
 // line — the page's largest paint — is up inside a second.
 const WORD_STAGGER = 45
 
-export default function Hero() {
+export default async function Hero() {
+  const release = await latestRelease()
+
   return (
     // The pill floats over this section rather than pushing it down, so the
     // top padding has to clear it and then leave the headline room to breathe:
@@ -61,7 +64,7 @@ export default function Hero() {
           {/* The measure is in em, so it grows with the type and the claim
               holds at two lines instead of breaking to three on a wide
               window, where the font-size ramp outruns a fixed px cap. */}
-          <h1 className="enter-words mx-auto max-w-[11.5em]">
+          <h1 className="enter-words mx-auto max-w-[15em]">
             {HEADLINE.split(" ").map((word, index) => (
               /* The space is a text node between the words and never inside
                  one: two adjacent inline-blocks offer the line-breaker no
@@ -79,13 +82,10 @@ export default function Hero() {
             ))}
           </h1>
 
-          {/* "its own worktree", not "its own branch": the branch is the one
-              thing every repository here shares — see the model section, which
-              exists to make exactly that point. */}
           <p className="enter mx-auto mt-5 max-w-2xl text-base text-slate delay-300 md:text-lg">
-            Orchestrate AI agents across multiple repositories, each with its
-            own worktree and terminal, all connected in one seamless workspace.
-            Build, manage, and ship in parallel.
+            Add the repositories your app is built from, and Claude reads every
+            one of them and draws an interactive map: the parts, the screens,
+            the endpoints, the requests between repos, and what to fix first.
           </p>
 
           {/* gap-9 matches the mt-9 above the command, so the box sits in
@@ -107,6 +107,17 @@ export default function Hero() {
 
           {/* What the eyebrow used to claim, said where requirements belong. */}
           <p className="enter mt-5 font-mono text-xs text-slate delay-700">
+            {release && (
+              <>
+                <a
+                  href={release.url}
+                  className="rounded-sm text-mint underline decoration-mint/40 underline-offset-4 transition-colors hover:decoration-mint focus-visible:ring-2 focus-visible:ring-mint focus-visible:outline-none"
+                >
+                  v{release.version}
+                </a>
+                {" · "}
+              </>
+            )}
             macOS 14 and later, Apple Silicon and Intel. You bring Claude Code.
           </p>
         </div>
@@ -128,10 +139,10 @@ export default function Hero() {
         <div className="bloom mx-auto max-w-6xl">
           <figure className="node overflow-hidden p-1.5 md:p-2">
             <Image
-              src="/shots/board.png"
-              alt="The Meshvy canvas: a payments-revamp workspace across the api, web and worker repositories, the coordinator with threads working in two of them, and a browser node running the app they are changing."
-              width={3200}
-              height={1520}
+              src="/shots/map-overview.png"
+              alt="A Meshvy map of a payments app: the Dashboard, the Payments service, Background jobs and Partner systems drawn as linked cards with a plain-English line each, and a side panel counting its files, lines and endpoints, listing its systems and a guided flow."
+              width={2880}
+              height={1800}
               priority
               sizes="(min-width: 1024px) 72rem, 100vw"
               className="rounded-md md:rounded-sm"

@@ -30,7 +30,7 @@ export const docsNav: DocsGroup[] = [
         href: "/docs",
         lede: "What Meshvy is, what it needs, and the three ideas the rest of these pages build on.",
         description:
-          "Meshvy documentation: a native macOS app for running Claude Code agents across several repositories at once.",
+          "Meshvy documentation: a native macOS app that connects your repositories and has Claude draw how your app works.",
       },
       {
         title: "Install",
@@ -44,6 +44,13 @@ export const docsNav: DocsGroup[] = [
   {
     title: "Concepts",
     entries: [
+      {
+        title: "The map",
+        href: "/docs/map",
+        lede: "Claude reads every repository in a workspace and draws how the app fits together. What is on it, and how it is drawn.",
+        description:
+          "How Meshvy has Claude draw an interactive map of a workspace's repositories with the bundled Floorplan engine.",
+      },
       {
         title: "Workspaces",
         href: "/docs/workspaces",

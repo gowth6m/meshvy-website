@@ -19,9 +19,9 @@ const needs = [
     link: { label: "Get Claude Code", href: site.claudeCode },
   },
   {
-    term: "Nothing else",
+    term: "Node 18 or later",
     detail:
-      "Releases are signed with a Developer ID and notarised by Apple, so the download opens without a warning.",
+      "The map engine runs on it. Meshvy finds it wherever you installed it: Homebrew, nvm, Volta, mise or asdf.",
   },
 ]
 
