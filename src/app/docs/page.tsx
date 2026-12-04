@@ -22,10 +22,11 @@ export default function Page() {
   return (
     <DocPage href={HREF}>
       <p>
-        Meshvy is a native macOS app for running coding agents across several
-        repositories at once. It cuts one branch across the repositories you
-        pick, checks each out side by side, and puts a real Claude Code session
-        — with its own terminal — on every one of them, on an infinite canvas.
+        Meshvy is a native macOS app that connects the repositories your app is
+        built from and has Claude draw how it all fits together. You add the
+        repositories as a workspace; Claude reads every one of them and draws an
+        interactive map of the parts, the screens, the endpoints, the requests
+        between repositories, the outside services and what to fix first.
       </p>
 
       <Alert className="mt-8">
@@ -37,7 +38,7 @@ export default function Page() {
             Claude Code
           </a>{" "}
           installed and signed in — Meshvy drives the <code>claude</code> CLI
-          rather than the API.
+          rather than the API. The map engine needs Node 18 or later.
         </AlertDescription>
       </Alert>
 
@@ -54,10 +55,10 @@ export default function Page() {
           <code>git worktree</code>, all under one folder.
         </li>
         <li>
-          <strong>One main chat, a thread for every piece of work.</strong> The
-          coordinator runs at the workspace root and takes your requests. It
-          starts a thread for each piece of work — an agent with its own
-          terminal you can read, interrupt and answer — and reports back.
+          <strong>Claude draws the map; you read it.</strong> Draw map on a
+          workspace has Claude read every repository in it in the background and
+          draw how the app fits together. Open any part to go a level down, ask
+          it questions, or refresh it after a change.
         </li>
         <li>
           <strong>The board reads your machine.</strong> Nodes are drawn from

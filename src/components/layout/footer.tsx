@@ -10,9 +10,8 @@ const columns = [
     // Features link covers get named one by one.
     heading: "Meshvy",
     links: [
-      { label: "The model", href: "#model" },
-      { label: "Delegation", href: "#delegation" },
-      { label: "The board", href: "#board" },
+      { label: "The map", href: "#map" },
+      { label: "Workspaces", href: "#model" },
       { label: "Built for Mac", href: "#mac" },
       { label: "Safety", href: "#safety" },
       { label: "Install", href: "#install" },
@@ -42,8 +41,8 @@ export default function Footer() {
           <div className="max-w-xs">
             <Mark className="size-7" />
             <p className="mt-5 text-sm text-slate">
-              A native macOS app for running coding agents across several
-              repositories at once, on an infinite canvas.
+              A native macOS app that connects your repositories and has Claude
+              draw how your app works.
             </p>
           </div>
 
@@ -95,7 +94,15 @@ export default function Footer() {
             >
               SwiftTerm
             </a>
-            , is MIT-licensed by its own authors.
+            , and the map engine,{" "}
+            <a
+              href={site.floorplan}
+              {...externalLink("Floorplan")}
+              className="text-paper/80 underline decoration-hair underline-offset-4 hover:decoration-slate"
+            >
+              Floorplan
+            </a>
+            , are MIT-licensed by their own authors.
           </p>
           <p className="shrink-0 font-mono">
             Built by{" "}

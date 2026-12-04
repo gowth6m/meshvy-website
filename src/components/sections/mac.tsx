@@ -20,9 +20,9 @@ const traits = [
   },
   {
     icon: TerminalIcon,
-    title: "Real terminals, not transcripts",
+    title: "Your Claude Code, not another account",
     detail:
-      "Every terminal node is an actual pty driving the SwiftTerm emulator, so a scrollback stays a scrollback and a TUI still draws.",
+      "Meshvy drives the claude CLI you are already signed in to. The map engine ships inside the app, and the map is served from your own machine.",
   },
   {
     icon: ShieldCheckIcon,
@@ -39,14 +39,10 @@ const traits = [
 ]
 
 const shortcuts = [
-  { keys: "⌘K", label: "Command palette" },
+  { keys: "⌘K", label: "Command palette · draw or open the map" },
   { keys: "⇧⌘N", label: "New workspace" },
   { keys: "⇧⌘O", label: "Add repositories" },
-  { keys: "⇧⌘T", label: "Start or focus the coordinator" },
-  { keys: "⌘T", label: "Shell at the workspace root" },
-  { keys: "⌘B", label: "New browser" },
   { keys: "⌥⌘A", label: "Archive the workspace" },
-  { keys: "⌥⌘N", label: "Next thread waiting on you" },
   { keys: "⌘F", label: "Find · ⇧⌘F frames the hits" },
   { keys: "⌘0", label: "Fit to content · ⌘1 actual size" },
   { keys: "⌥⌘S", label: "Toggle the sidebar · ⌥⌘I the inspector" },
@@ -61,7 +57,7 @@ export default function Mac() {
           <SectionHeading
             eyebrow="built for mac"
             title="A native app, not a web page in a window."
-            lede="Meshvy is Swift all the way down, with one dependency and no runtime shipped beside it. It behaves like a Mac app because it is one — real ptys, real windows, and a bundle Apple has notarised."
+            lede="Meshvy is Swift all the way down, with one dependency and no runtime shipped beside it. It behaves like a Mac app because it is one — real windows, and a bundle Apple has notarised."
           />
         </Reveal>
 
@@ -105,10 +101,9 @@ export default function Mac() {
 
             <p className="mt-8 max-w-2xl text-sm text-slate">
               Pan by dragging empty canvas or scrolling; zoom with ⌘-scroll or a
-              pinch. Resting the pointer on a terminal or a browser for half a
-              second hands it the wheel, so a scrollback stays reachable and a
-              page can be scrolled — the zoom stays the canvas&rsquo;s. The rest
-              is in{" "}
+              pinch. Resting the pointer on the map for half a second hands it
+              the wheel, so it pans and zooms on its own — the canvas zoom stays
+              the canvas&rsquo;s. The rest is in{" "}
               <a
                 href={site.docs}
                 className="rounded-sm text-mint underline decoration-mint/40 underline-offset-4 transition-colors hover:decoration-mint focus-visible:ring-2 focus-visible:ring-mint focus-visible:outline-none"

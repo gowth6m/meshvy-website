@@ -34,9 +34,9 @@ export default function Model() {
       <div className="container">
         <Reveal>
           <SectionHeading
-            eyebrow="the model"
+            eyebrow="the workspace"
             title="One branch. Every repo. One folder."
-            lede="A feature that spans three services shouldn't mean three checkouts, three terminals and three places to lose track of. A workspace is all of them, cut once."
+            lede="An app that spans three services shouldn't mean three checkouts and three places to lose track of. A workspace is all of them, cut once, and the map reads them together."
           />
         </Reveal>
 
