@@ -13,9 +13,9 @@ const needs = [
     detail: "Universal — one build for Apple Silicon and Intel.",
   },
   {
-    term: "Claude Code, signed in",
+    term: "One way to run a model",
     detail:
-      "Meshvy drives the claude CLI rather than the API, so install it first.",
+      "A signed-in Claude Code, Codex or Antigravity, or an API key for Anthropic, OpenAI, Google, OpenRouter, or a local server.",
     link: { label: "Get Claude Code", href: site.claudeCode },
   },
   {
@@ -35,7 +35,7 @@ export default function Install() {
               <div className="px-6 pt-12 pb-10 text-center md:px-12 md:pt-16">
                 <p className="eyebrow justify-center">install</p>
                 <h2 className="mx-auto mt-4 max-w-xl">
-                  Meshvy starts empty. You add the repos.
+                  Make a project. Ask for something.
                 </h2>
                 <p className="mx-auto mt-5 max-w-lg text-[1.0625rem] text-slate">
                   One command: it downloads the latest release, checks it
@@ -96,10 +96,10 @@ export default function Install() {
                   with the node's own: outer radius minus the inset. */}
               <figure className="mx-1.5 mb-1.5 overflow-hidden rounded-md border-t border-hair md:mx-2 md:mb-2 md:rounded-sm">
                 <Image
-                  src="/shots/empty.png"
-                  alt="Meshvy on first launch: an empty canvas with a prompt to create a workspace."
-                  width={3000}
-                  height={1880}
+                  src="/shots/thread.png"
+                  alt="A Meshvy thread running on Gemini asks whether to fix nine contrast issues or file them, with its checklist above the question and the coordinator's chat beside it."
+                  width={1024}
+                  height={681}
                   sizes="(min-width: 1024px) 72rem, 100vw"
                 />
               </figure>

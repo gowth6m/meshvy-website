@@ -1,5 +1,5 @@
 import type { Metadata } from "next"
-import { ArrowDownIcon, TriangleAlertIcon } from "lucide-react"
+import { ArrowDownIcon } from "lucide-react"
 
 import DocPage from "@/components/docs/doc-page"
 import CodeNode from "@/components/elements/code-node"
@@ -10,7 +10,6 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion"
-import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
@@ -31,13 +30,12 @@ export default function Page() {
       </div>
 
       <p>
-        Meshvy drives the <code>claude</code> CLI rather than the API, so
-        install{" "}
+        Meshvy needs at least one way to run a model: a signed-in{" "}
         <a href={site.claudeCode} target="_blank" rel="noreferrer">
           Claude Code
-        </a>{" "}
-        first and sign in. There is nothing else to set up and nothing to sign
-        in to for Meshvy itself.
+        </a>
+        , Codex or Antigravity, or an API key you add in Settings. There is
+        nothing to sign in to for Meshvy itself.
       </p>
 
       <h2 id="installing">Installing</h2>
@@ -90,27 +88,21 @@ export default function Page() {
         yourself:
       </p>
       <CodeNode className="mt-6">
-        <span className="text-slate">./scripts/verify-release.sh </span>
+        <span className="text-slate">./Scripts/verify-release.sh </span>
         <span className="text-sand">/Applications/Meshvy.app</span>
       </CodeNode>
 
       <h2 id="first-run">First run</h2>
       <p>
-        Meshvy opens empty — there is no sample project and nothing is created
-        until you make a workspace. Claude Code asks you to trust a folder it
-        has not seen, so the first coordinator in a new workspace shows its
-        trust prompt. Press Enter.
+        If you used 0.13, each workspace is already a project. Otherwise make
+        one with <strong>New Project</strong>: give it a name, add the folders
+        it works in, and pick models. Then ask the coordinator for something.
       </p>
-
-      <Alert className="mt-6">
-        <TriangleAlertIcon />
-        <AlertTitle>Meshvy will not answer that prompt for you</AlertTitle>
-        <AlertDescription>
-          Pre-answering it means writing to <code>~/.claude.json</code>, which
-          every running Claude Code also writes. A read-modify-write there could
-          clobber their changes.
-        </AlertDescription>
-      </Alert>
+      <p>
+        Claude Code asks you to trust a folder it has not seen. Run{" "}
+        <code>claude</code> once in each project folder first, or the first
+        thread there may stop on that prompt.
+      </p>
 
       <h2 id="troubleshooting">Troubleshooting</h2>
 
@@ -130,12 +122,14 @@ export default function Page() {
 
         <AccordionItem value="claude">
           <AccordionTrigger>
-            An agent starts and immediately stops
+            A thread fails as soon as it starts
           </AccordionTrigger>
           <AccordionContent>
-            Meshvy runs the <code>claude</code> CLI as you, so it needs to be on
-            your PATH and signed in. Run <code>claude</code> once in a terminal,
-            finish the sign-in, and start the agent again.
+            For a CLI model, the CLI has to be installed and signed in: run{" "}
+            <code>claude</code>, <code>codex</code> or <code>agy</code> once in
+            a terminal and finish the sign-in. For an API model, check its key
+            in <strong>Meshvy → Settings</strong>. The thread&rsquo;s chat shows
+            the error the model returned.
           </AccordionContent>
         </AccordionItem>
 
@@ -144,7 +138,7 @@ export default function Page() {
           <AccordionContent>
             macOS 14+ and a Swift 6 toolchain. Xcode is not needed — the
             compiler and SDK from the Command Line Tools are enough, and{" "}
-            <code>./scripts/build-app.sh</code> produces a universal bundle. The
+            <code>./Scripts/build-app.sh</code> produces a universal bundle. The
             full instructions are in the{" "}
             <a href={site.readme} target="_blank" rel="noreferrer">
               repository README

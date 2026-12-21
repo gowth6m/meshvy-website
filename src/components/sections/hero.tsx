@@ -9,7 +9,7 @@ import { site } from "@/lib/site"
 
 // Set as one string and split here, so the claim stays one editable sentence
 // rather than a list of words somebody has to reassemble to read.
-const HEADLINE = "The infinite canvas for orchestrating AI agents"
+const HEADLINE = "Claude-style projects, on any model"
 
 // 45ms a word: long enough to read as a sequence, short enough that the whole
 // line — the page's largest paint — is up inside a second.
@@ -79,13 +79,10 @@ export default function Hero() {
             ))}
           </h1>
 
-          {/* "its own worktree", not "its own branch": the branch is the one
-              thing every repository here shares — see the model section, which
-              exists to make exactly that point. */}
           <p className="enter mx-auto mt-5 max-w-2xl text-base text-slate delay-300 md:text-lg">
-            Orchestrate AI agents across multiple repositories, each with its
-            own worktree and terminal, all connected in one seamless workspace.
-            Build, manage, and ship in parallel.
+            Talk to a coordinator. It starts a thread for each piece of work,
+            and each one runs on the model that suits it: Claude, GPT, Gemini,
+            anything on OpenRouter, or a model on your own Mac.
           </p>
 
           {/* gap-9 matches the mt-9 above the command, so the box sits in
@@ -107,16 +104,15 @@ export default function Hero() {
 
           {/* What the eyebrow used to claim, said where requirements belong. */}
           <p className="enter mt-5 font-mono text-xs text-slate delay-700">
-            macOS 14 and later, Apple Silicon and Intel. You bring Claude Code.
+            macOS 14 and later, Apple Silicon and Intel. You bring a signed-in
+            agent CLI or an API key.
           </p>
         </div>
       </div>
 
       {/*
-        The board, framed the way the app frames a node and lit from underneath,
-        so the first thing on the page is the thing you are installing. It
-        arrives tilted and levels off, which is what makes it read as a surface
-        being set down on the canvas rather than a picture fading up.
+        The window, framed the way the app frames a panel and lit from underneath,
+        so the first thing on the page is the thing you are installing.
       */}
       <div
         className="enter-board container mt-14 md:mt-20"
@@ -128,10 +124,10 @@ export default function Hero() {
         <div className="bloom mx-auto max-w-6xl">
           <figure className="node overflow-hidden p-1.5 md:p-2">
             <Image
-              src="/shots/board.png"
-              alt="The Meshvy canvas: a payments-revamp workspace across the api, web and worker repositories, the coordinator with threads working in two of them, and a browser node running the app they are changing."
-              width={3200}
-              height={1520}
+              src="/shots/project.png"
+              alt="A Meshvy project: the coordinator's chat on the left, having started three threads on Claude Sonnet, Gemini and GPT, and the Overview on the right grouping them as waiting on you, ready for review and working."
+              width={1024}
+              height={681}
               priority
               sizes="(min-width: 1024px) 72rem, 100vw"
               className="rounded-md md:rounded-sm"

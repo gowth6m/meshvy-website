@@ -10,9 +10,8 @@ const columns = [
     // Features link covers get named one by one.
     heading: "Meshvy",
     links: [
-      { label: "The model", href: "#model" },
-      { label: "Delegation", href: "#delegation" },
-      { label: "The board", href: "#board" },
+      { label: "Projects", href: "#projects" },
+      { label: "Any model", href: "#models" },
       { label: "Built for Mac", href: "#mac" },
       { label: "Safety", href: "#safety" },
       { label: "Install", href: "#install" },
@@ -30,7 +29,10 @@ const columns = [
   },
   {
     heading: "Needs",
-    links: [{ label: "Claude Code", href: site.claudeCode, external: true }],
+    links: [
+      { label: "Claude Code", href: site.claudeCode, external: true },
+      { label: "OpenRouter", href: site.openRouter, external: true },
+    ],
   },
 ]
 
@@ -42,8 +44,8 @@ export default function Footer() {
           <div className="max-w-xs">
             <Mark className="size-7" />
             <p className="mt-5 text-sm text-slate">
-              A native macOS app for running coding agents across several
-              repositories at once, on an infinite canvas.
+              A native macOS app for Claude-style projects, where the
+              coordinator and every thread can run on a different model.
             </p>
           </div>
 
