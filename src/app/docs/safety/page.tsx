@@ -41,11 +41,16 @@ export default function Page() {
       <p>
         Your repositories are the one thing here that is genuinely
         irreplaceable. Meshvy itself only ever adds a worktree for a thread.
-        What happens inside that worktree is up to the agent, which is the part
-        worth reading below.
+        Threads do the rest: a thread can commit, push its branch and open a
+        pull request through its own commands, with your git and GitHub sign-in,
+        when you or the project&rsquo;s instructions ask it to.
       </p>
 
-      <h2 id="never">What it never does</h2>
+      <h2 id="never">What Meshvy never does on its own</h2>
+      <p>
+        None of these happen unless a thread you can see does them, in its own
+        worktree and on its own branch:
+      </p>
       <ul className="mt-6 flex list-none flex-wrap gap-2 ps-0">
         {nevers.map((never) => (
           <li key={never} className="mt-0">

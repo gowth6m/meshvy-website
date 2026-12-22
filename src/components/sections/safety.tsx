@@ -2,9 +2,9 @@ import { CheckIcon } from "lucide-react"
 
 import Reveal from "@/components/elements/reveal"
 import SectionHeading from "@/components/elements/section-heading"
-import { cn } from "@/lib/utils"
 
-const nevers = ["push", "merge", "rebase", "rewrite history"]
+// What a thread may do in git, when you or the project's instructions ask.
+const cans = ["commit", "push its branch", "open a pull request"]
 
 const guarantees = [
   {
@@ -36,22 +36,16 @@ export default function Safety() {
         <div className="grid gap-12 lg:grid-cols-[0.95fr_1.05fr] lg:gap-16">
           <Reveal>
             <SectionHeading
-              eyebrow="what meshvy does not do"
-              title="Meshvy itself never pushes, merges, or rewrites history."
-              lede="Your repositories are the one thing here that is genuinely irreplaceable. Meshvy only cuts worktrees for threads; what a thread does in its own worktree is up to its model and the instructions you give it."
+              eyebrow="your repositories"
+              title="Threads ship real work. Nothing lands behind your back."
+              lede="A thread can commit, push its branch and open a pull request, using your own git and GitHub sign-in, when you or the project's instructions ask it to. Meshvy itself only cuts a worktree for each thread: every push happens in a thread you can watch, stop and review."
             />
 
             <ul className="mt-9 flex flex-wrap gap-2">
-              {nevers.map((never) => (
-                <li
-                  key={never}
-                  className={cn(
-                    "chip gap-2 text-dim",
-                    // A hairline through the word: the action is cut, not merely absent.
-                    "relative before:absolute before:inset-x-2 before:top-1/2 before:h-px before:bg-dim/60"
-                  )}
-                >
-                  {never}
+              {cans.map((can) => (
+                <li key={can} className="chip gap-1.5 text-ink">
+                  <CheckIcon className="size-3 text-clay" />
+                  {can}
                 </li>
               ))}
             </ul>
