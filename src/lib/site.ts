@@ -1,8 +1,8 @@
 export const site = {
   name: "Meshvy",
-  tagline: "Claude-style projects, on any model",
+  tagline: "One workspace for every AI model",
   description:
-    "A native macOS app for Claude-style projects: you talk to a coordinator, it starts a thread for each piece of work, and the coordinator and every thread can run on a different model. Claude Code, Codex and Antigravity through their own CLIs, or Anthropic, OpenAI, Gemini, OpenRouter and local models through an API key.",
+    "A multi-model workspace for your Mac: you talk to a coordinator, it starts a thread for each piece of work, and each one runs on the model that suits it. Claude Code, Codex, Antigravity and Grok Build through your own subscriptions, or Anthropic, OpenAI, Gemini, xAI, OpenRouter and local models through an API key.",
   url: siteUrl(),
   author: "Gowtham Ravindrathas",
   authorUrl: "https://gowtham.io",

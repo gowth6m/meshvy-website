@@ -22,11 +22,11 @@ export default function Page() {
   return (
     <DocPage href={HREF}>
       <p>
-        Meshvy is a native macOS app for Claude-style projects. You talk to a
+        Meshvy is a multi-model workspace for your Mac. You talk to a
         coordinator; it starts a thread for each piece of work and tells you how
         each one went. The coordinator and every thread can run on a different
-        model: Claude, GPT, Gemini, anything on OpenRouter, or a model on your
-        own Mac.
+        model: Claude, GPT, Gemini, Grok, anything on OpenRouter, or a model on
+        your own Mac.
       </p>
 
       <Alert className="mt-8">

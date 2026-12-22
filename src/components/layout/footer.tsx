@@ -44,8 +44,8 @@ export default function Footer() {
           <div className="max-w-xs">
             <Mark className="size-7" />
             <p className="mt-5 text-sm text-dim">
-              A native macOS app for Claude-style projects, where the
-              coordinator and every thread can run on a different model.
+              A multi-model workspace for your Mac, where the coordinator and
+              every thread can run on a different model.
             </p>
           </div>
 

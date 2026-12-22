@@ -9,7 +9,7 @@ import { site } from "@/lib/site"
 
 // Set as one string and split here, so the claim stays one editable sentence
 // rather than a list of words somebody has to reassemble to read.
-const HEADLINE = "Claude-style projects, on any model"
+const HEADLINE = "One workspace for every AI model"
 
 // 45ms a word: long enough to read as a sequence, short enough that the whole
 // line — the page's largest paint — is up inside a second.
@@ -101,9 +101,10 @@ export default function Hero() {
           </h1>
 
           <p className="enter mx-auto mt-5 max-w-2xl text-base text-dim delay-300 md:text-lg">
-            Talk to a coordinator. It starts a thread for each piece of work,
-            and each one runs on the model that suits it: Claude, GPT, Gemini,
-            Grok, anything on OpenRouter, or a model on your own Mac.
+            A multi-model workspace for your Mac. Talk to a coordinator; it
+            starts a thread for each piece of work, and each one runs on the
+            model that suits it: Claude, GPT, Gemini, Grok, anything on
+            OpenRouter, or a local model.
           </p>
 
           {/* gap-9 matches the mt-9 above the command, so the box sits in

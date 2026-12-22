@@ -30,7 +30,7 @@ export const docsNav: DocsGroup[] = [
         href: "/docs",
         lede: "What Meshvy is, what it needs, and the three ideas the rest of these pages build on.",
         description:
-          "Meshvy documentation: a native macOS app for Claude-style projects where the coordinator and every thread can run on a different model.",
+          "Meshvy documentation: a multi-model workspace for your Mac, where the coordinator and every thread can run on a different model.",
       },
       {
         title: "Install",
