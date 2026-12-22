@@ -61,9 +61,9 @@ export const docsNav: DocsGroup[] = [
       {
         title: "Models",
         href: "/docs/models",
-        lede: "The four ways Meshvy runs a model, how to add keys, and how a thread's model is chosen.",
+        lede: "The five ways Meshvy runs a model, how to connect your accounts, and how a thread's model is chosen.",
         description:
-          "Run Meshvy threads on Claude Code, Codex, Antigravity, or any model through the Anthropic, OpenAI, Gemini, OpenRouter or a local API.",
+          "Run Meshvy threads on Claude Code, Codex, Antigravity, Grok Build, or any model through the Anthropic, OpenAI, Gemini, xAI, OpenRouter or a local API.",
       },
     ],
   },

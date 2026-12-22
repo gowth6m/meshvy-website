@@ -34,8 +34,9 @@ export default function Page() {
         <a href={site.claudeCode} target="_blank" rel="noreferrer">
           Claude Code
         </a>
-        , Codex or Antigravity, or an API key you add in Settings. There is
-        nothing to sign in to for Meshvy itself.
+        , Codex, Antigravity or Grok Build, or an API key you add in{" "}
+        <strong>Settings → Accounts</strong>. There is nothing to sign in to for
+        Meshvy itself.
       </p>
 
       <h2 id="installing">Installing</h2>
@@ -55,10 +56,10 @@ export default function Page() {
             somewhere else:
           </p>
           <CodeNode className="mt-5">
-            <span className="text-mint">PREFIX</span>
-            <span className="text-slate">=</span>
-            <span className="text-sand">~/Applications</span>
-            <span className="text-slate">
+            <span className="text-clay">PREFIX</span>
+            <span className="text-dim">=</span>
+            <span className="text-amber">~/Applications</span>
+            <span className="text-dim">
               {" "}
               curl -fsSL &hellip;/install.sh | bash
             </span>
@@ -88,8 +89,8 @@ export default function Page() {
         yourself:
       </p>
       <CodeNode className="mt-6">
-        <span className="text-slate">./Scripts/verify-release.sh </span>
-        <span className="text-sand">/Applications/Meshvy.app</span>
+        <span className="text-dim">./Scripts/verify-release.sh </span>
+        <span className="text-amber">/Applications/Meshvy.app</span>
       </CodeNode>
 
       <h2 id="first-run">First run</h2>
@@ -126,10 +127,11 @@ export default function Page() {
           </AccordionTrigger>
           <AccordionContent>
             For a CLI model, the CLI has to be installed and signed in: run{" "}
-            <code>claude</code>, <code>codex</code> or <code>agy</code> once in
-            a terminal and finish the sign-in. For an API model, check its key
-            in <strong>Meshvy → Settings</strong>. The thread&rsquo;s chat shows
-            the error the model returned.
+            <code>claude</code>, <code>codex</code>, <code>agy</code> or{" "}
+            <code>grok</code> once in a terminal and finish the sign-in, or use
+            the sign-in button in <strong>Settings → Accounts</strong>. For an
+            API model, check its key in <strong>Meshvy → Settings</strong>. The
+            thread&rsquo;s chat shows the error the model returned.
           </AccordionContent>
         </AccordionItem>
 

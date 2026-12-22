@@ -20,6 +20,11 @@ const runtimes = [
     needs: "agy, signed in",
   },
   {
+    name: "Grok Build",
+    how: "grok -p --output-format streaming-json",
+    needs: "grok, signed in",
+  },
+  {
     name: "API",
     how: "Meshvy's own agent loop",
     needs: "an API key, or a local server",
@@ -30,6 +35,7 @@ const keys = [
   { provider: "Anthropic", variable: "ANTHROPIC_API_KEY" },
   { provider: "OpenAI", variable: "OPENAI_API_KEY" },
   { provider: "Google", variable: "GEMINI_API_KEY" },
+  { provider: "xAI", variable: "XAI_API_KEY" },
   { provider: "OpenRouter", variable: "OPENROUTER_API_KEY" },
   { provider: "Local server", variable: "MESHVY_LOCAL_URL" },
 ]
@@ -41,7 +47,7 @@ export default function Page() {
     <DocPage href={HREF}>
       <p>
         The coordinator and every thread each run on one model, and any of them
-        can be changed at any time. Meshvy can run a model four ways.
+        can be changed at any time. Meshvy can run a model five ways.
       </p>
 
       <div className="mt-6 overflow-hidden rounded-xl border border-hair bg-panel">
@@ -49,11 +55,11 @@ export default function Page() {
           <TableBody>
             {runtimes.map((runtime) => (
               <TableRow key={runtime.name}>
-                <TableCell className="text-paper">{runtime.name}</TableCell>
-                <TableCell className="font-mono text-xs text-mint">
+                <TableCell className="text-ink">{runtime.name}</TableCell>
+                <TableCell className="font-mono text-xs text-clay">
                   {runtime.how}
                 </TableCell>
-                <TableCell className="whitespace-normal text-slate">
+                <TableCell className="whitespace-normal text-dim">
                   {runtime.needs}
                 </TableCell>
               </TableRow>
@@ -61,6 +67,23 @@ export default function Page() {
           </TableBody>
         </Table>
       </div>
+
+      <h2 id="accounts">Accounts</h2>
+      <p>
+        <strong>Meshvy → Settings → Accounts</strong> has a card for Claude,
+        OpenAI, Gemini and Grok. Each one connects the lab two ways: your
+        subscription, through the lab&rsquo;s own CLI (Claude Code, Codex,
+        Antigravity or Grok Build), or an API key, with a link to where the key
+        is made. Either one makes that lab&rsquo;s models available to the
+        coordinator and threads, and the card shows whether you are signed in
+        and on which plan.
+      </p>
+      <p>
+        Meshvy never handles a subscription sign-in itself. Anthropic, Google
+        and xAI don&rsquo;t let other apps offer their sign-in, so the button
+        opens the CLI&rsquo;s own sign-in in Terminal, which finishes on the
+        lab&rsquo;s page, and Meshvy checks again when you come back.
+      </p>
 
       <h2 id="cli">Agent CLIs</h2>
       <p>
@@ -79,19 +102,19 @@ export default function Page() {
         write, edit, list and search files and run commands, all confined to the
         thread&rsquo;s folder. It speaks Anthropic&rsquo;s Messages API, Chat
         Completions (OpenAI, OpenRouter, and local servers such as Ollama or LM
-        Studio) and Gemini&rsquo;s API.
+        Studio), Gemini&rsquo;s API and xAI&rsquo;s API for Grok.
       </p>
       <p>
-        Add keys in <strong>Meshvy → Settings</strong>; they are kept in your
-        login keychain. A key in the environment works too:
+        Add keys in <strong>Meshvy → Settings → Accounts</strong>; they are kept
+        in your login keychain. A key in the environment works too:
       </p>
       <div className="mt-6 overflow-hidden rounded-xl border border-hair bg-panel">
         <Table>
           <TableBody>
             {keys.map((key) => (
               <TableRow key={key.provider}>
-                <TableCell className="text-paper">{key.provider}</TableCell>
-                <TableCell className="text-end font-mono text-[0.8125rem] text-mint">
+                <TableCell className="text-ink">{key.provider}</TableCell>
+                <TableCell className="text-end font-mono text-[0.8125rem] text-clay">
                   {key.variable}
                 </TableCell>
               </TableRow>
@@ -123,17 +146,17 @@ export default function Page() {
       </ol>
       <p>The coordinator names a model by its spec:</p>
       <CodeNode className="mt-6">
-        <span className="text-paper">claude-code:claude-sonnet-5-5</span>
-        <span className="text-slate">{"        "}# Claude Code CLI</span>
+        <span className="text-ink">claude-code:claude-sonnet-5-5</span>
+        <span className="text-dim">{"        "}# Claude Code CLI</span>
         {"\n"}
-        <span className="text-paper">codex:gpt-6.2-sol</span>
-        <span className="text-slate">{"                    "}# Codex CLI</span>
+        <span className="text-ink">codex:gpt-6.2-sol</span>
+        <span className="text-dim">{"                    "}# Codex CLI</span>
         {"\n"}
-        <span className="text-paper">google:gemini-3.1-pro</span>
-        <span className="text-slate">{"                "}# Gemini API</span>
+        <span className="text-ink">google:gemini-3.1-pro</span>
+        <span className="text-dim">{"                "}# Gemini API</span>
         {"\n"}
-        <span className="text-paper">openrouter:deepseek/deepseek-v4.1</span>
-        <span className="text-slate">{"    "}# through OpenRouter</span>
+        <span className="text-ink">openrouter:deepseek/deepseek-v4.1</span>
+        <span className="text-dim">{"    "}# through OpenRouter</span>
       </CodeNode>
       <p>
         Changing a thread to another CLI starts a fresh CLI session, because one

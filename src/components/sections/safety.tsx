@@ -46,9 +46,9 @@ export default function Safety() {
                 <li
                   key={never}
                   className={cn(
-                    "chip gap-2 text-slate",
+                    "chip gap-2 text-dim",
                     // A hairline through the word: the action is cut, not merely absent.
-                    "relative before:absolute before:inset-x-2 before:top-1/2 before:h-px before:bg-slate/60"
+                    "relative before:absolute before:inset-x-2 before:top-1/2 before:h-px before:bg-dim/60"
                   )}
                 >
                   {never}
@@ -61,12 +61,12 @@ export default function Safety() {
             <ul className="divide-y divide-hair overflow-hidden rounded-xl border border-hair">
               {guarantees.map((guarantee) => (
                 <li key={guarantee.title} className="flex gap-4 bg-panel p-6">
-                  <CheckIcon className="mt-0.5 size-4 shrink-0 text-mint" />
+                  <CheckIcon className="mt-0.5 size-4 shrink-0 text-clay" />
                   <div>
-                    <p className="font-display text-[0.9375rem] font-semibold tracking-[-0.015em] text-paper">
+                    <p className="font-display text-[0.9375rem] font-semibold tracking-[-0.015em] text-ink">
                       {guarantee.title}
                     </p>
-                    <p className="mt-1.5 text-sm text-slate">
+                    <p className="mt-1.5 text-sm text-dim">
                       {guarantee.detail}
                     </p>
                   </div>

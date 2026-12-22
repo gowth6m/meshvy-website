@@ -52,7 +52,7 @@ export default function Page() {
             <Badge
               variant="secondary"
               // A hairline through the word: the action is cut, not absent.
-              className="relative font-mono text-slate before:absolute before:inset-x-2 before:top-1/2 before:h-px before:bg-slate/60"
+              className="relative font-mono text-dim before:absolute before:inset-x-2 before:top-1/2 before:h-px before:bg-dim/60"
             >
               {never}
             </Badge>
@@ -67,9 +67,9 @@ export default function Page() {
             key={guarantee.title}
             className="mt-0 flex gap-4 rounded-xl border border-hair bg-panel p-5"
           >
-            <CheckIcon className="mt-0.5 size-4 shrink-0 text-mint" />
+            <CheckIcon className="mt-0.5 size-4 shrink-0 text-clay" />
             <div>
-              <p className="mt-0 font-display text-[0.9375rem] font-semibold tracking-[-0.015em] text-paper">
+              <p className="mt-0 font-display text-[0.9375rem] font-semibold tracking-[-0.015em] text-ink">
                 {guarantee.title}
               </p>
               <p className="mt-1.5 text-sm">{guarantee.detail}</p>
@@ -90,8 +90,9 @@ export default function Page() {
           <strong>On:</strong> Claude Code runs with{" "}
           <code>--permission-mode bypassPermissions</code>, Codex in its{" "}
           <code>workspace-write</code> sandbox, Antigravity with{" "}
-          <code>--dangerously-skip-permissions</code>, and API models may run
-          shell commands in the thread&rsquo;s folder. Nothing stops to ask.
+          <code>--dangerously-skip-permissions</code>, Grok Build with{" "}
+          <code>--always-approve</code>, and API models may run shell commands
+          in the thread&rsquo;s folder. Nothing stops to ask.
         </li>
         <li>
           <strong>Off:</strong> Claude Code and Antigravity may only edit files,

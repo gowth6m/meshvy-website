@@ -27,7 +27,7 @@ export default function DocsHeader() {
   return (
     // A flat bar, not the landing page's floating pill: the sidebar is fixed
     // to the viewport and a pill over it would have nothing to float on.
-    <header className="sticky top-0 z-30 flex h-16 shrink-0 items-center gap-3 border-b border-hair bg-void/85 px-4 backdrop-blur-xl md:px-8">
+    <header className="sticky top-0 z-30 flex h-16 shrink-0 items-center gap-3 border-b border-hair bg-ground/85 px-4 backdrop-blur-xl md:px-8">
       <SidebarTrigger className="-ms-1" />
       <Separator orientation="vertical" className="h-5" />
 

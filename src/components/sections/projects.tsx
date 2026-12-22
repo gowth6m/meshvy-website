@@ -1,6 +1,7 @@
 import CodeNode from "@/components/elements/code-node"
 import Reveal from "@/components/elements/reveal"
 import SectionHeading from "@/components/elements/section-heading"
+import ThemedShot from "@/components/elements/themed-shot"
 
 const parts = [
   {
@@ -28,19 +29,19 @@ const parts = [
 const groups = [
   {
     state: "waiting on you",
-    dot: "bg-[#ff2c83]",
+    dot: "bg-rose",
     thread: "Audit checkout accessibility",
     model: "gemini-3.1-pro",
   },
   {
     state: "ready for review",
-    dot: "bg-mint",
+    dot: "bg-sage",
     thread: "Add Apple Pay to checkout",
     model: "claude-sonnet-5-5",
   },
   {
     state: "working",
-    dot: "bg-sand",
+    dot: "bg-amber",
     thread: "Speed up the cart API",
     model: "gpt-6.3-astra",
   },
@@ -63,10 +64,10 @@ export default function Projects() {
             <dl className="space-y-7">
               {parts.map((part) => (
                 <div key={part.name}>
-                  <dt className="font-display text-[0.9375rem] font-semibold tracking-[-0.015em] text-paper">
+                  <dt className="font-display text-[0.9375rem] font-semibold tracking-[-0.015em] text-ink">
                     {part.name}
                   </dt>
-                  <dd className="mt-1.5 text-[0.9375rem] text-slate">
+                  <dd className="mt-1.5 text-[0.9375rem] text-dim">
                     {part.detail}
                   </dd>
                 </div>
@@ -78,7 +79,7 @@ export default function Projects() {
             <CodeNode
               title="overview"
               meta={
-                <span className="font-mono text-[0.6875rem] text-slate">
+                <span className="font-mono text-[0.6875rem] text-dim">
                   3 open
                 </span>
               }
@@ -86,25 +87,38 @@ export default function Projects() {
               {groups.map((group, index) => (
                 <span key={group.state}>
                   {index > 0 && "\n"}
-                  <span className="text-slate">
-                    {group.state.toUpperCase()}
-                  </span>
+                  <span className="text-dim">{group.state.toUpperCase()}</span>
                   {"\n  "}
                   <span
                     className={`inline-block size-2 rounded-full ${group.dot}`}
                   />{" "}
-                  <span className="text-paper">{group.thread}</span>
+                  <span className="text-ink">{group.thread}</span>
                   {"\n    "}
-                  <span className="text-sand">{group.model}</span>
+                  <span className="text-amber">{group.model}</span>
                   {"\n"}
                 </span>
               ))}
             </CodeNode>
-            <p className="mt-4 text-center font-mono text-[0.6875rem] text-slate">
+            <p className="mt-4 text-center font-mono text-[0.6875rem] text-dim">
               three threads, three labs, one project
             </p>
           </Reveal>
         </div>
+
+        {/* The same project in the app: the coordinator's chat, and the
+            Overview grouping its threads by what they need from you. */}
+        <Reveal className="heading-gap">
+          <figure className="node overflow-hidden p-1.5 md:p-2">
+            <ThemedShot
+              name="project"
+              alt="The Checkout revamp project in Meshvy: the coordinator has started three threads, and the Overview on the right sorts them into waiting on you, ready for review and working."
+              width={2880}
+              height={1368}
+              sizes="(min-width: 1280px) 76rem, 100vw"
+              className="rounded-md md:rounded-sm"
+            />
+          </figure>
+        </Reveal>
       </div>
     </section>
   )

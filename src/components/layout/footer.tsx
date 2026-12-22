@@ -43,7 +43,7 @@ export default function Footer() {
         <div className="grid gap-12 md:grid-cols-[1.4fr_repeat(3,minmax(0,0.6fr))] md:gap-8">
           <div className="max-w-xs">
             <Mark className="size-7" />
-            <p className="mt-5 text-sm text-slate">
+            <p className="mt-5 text-sm text-dim">
               A native macOS app for Claude-style projects, where the
               coordinator and every thread can run on a different model.
             </p>
@@ -56,7 +56,7 @@ export default function Footer() {
               <ul className="mt-4 space-y-2.5">
                 {column.links.map((link) => {
                   const className =
-                    "rounded-sm text-sm text-slate transition-colors hover:text-paper focus-visible:ring-2 focus-visible:ring-mint focus-visible:outline-none"
+                    "rounded-sm text-sm text-dim transition-colors hover:text-ink focus-visible:ring-2 focus-visible:ring-clay focus-visible:outline-none"
                   const external = "external" in link && link.external
 
                   return (
@@ -84,7 +84,7 @@ export default function Footer() {
           ))}
         </div>
 
-        <div className="mt-14 flex flex-col gap-4 border-t border-hair pt-8 text-xs text-slate md:flex-row md:items-start md:justify-between">
+        <div className="mt-14 flex flex-col gap-4 border-t border-hair pt-8 text-xs text-dim md:flex-row md:items-start md:justify-between">
           <p className="max-w-2xl">
             Source-available, not open source. You may run Meshvy and fork or
             modify it for your own use, including at work — you may not
@@ -93,7 +93,7 @@ export default function Footer() {
             <a
               href="https://github.com/migueldeicaza/SwiftTerm"
               {...externalLink("SwiftTerm")}
-              className="text-paper/80 underline decoration-hair underline-offset-4 hover:decoration-slate"
+              className="text-ink/80 underline decoration-hair underline-offset-4 hover:decoration-dim"
             >
               SwiftTerm
             </a>
@@ -104,7 +104,7 @@ export default function Footer() {
             <a
               href={site.authorUrl}
               {...externalLink(site.author)}
-              className="rounded-sm text-paper/80 underline decoration-hair underline-offset-4 transition-colors hover:text-paper hover:decoration-slate focus-visible:ring-2 focus-visible:ring-mint focus-visible:outline-none"
+              className="rounded-sm text-ink/80 underline decoration-hair underline-offset-4 transition-colors hover:text-ink hover:decoration-dim focus-visible:ring-2 focus-visible:ring-clay focus-visible:outline-none"
             >
               {site.author}
             </a>

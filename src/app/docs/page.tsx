@@ -38,8 +38,8 @@ export default function Page() {
           <a href={site.claudeCode} target="_blank" rel="noreferrer">
             Claude Code
           </a>
-          , Codex or Antigravity, or an API key for Anthropic, OpenAI, Google,
-          OpenRouter or a local server.
+          , Codex, Antigravity or Grok Build, or an API key for Anthropic,
+          OpenAI, Google, xAI, OpenRouter or a local server.
         </AlertDescription>
       </Alert>
 
@@ -68,21 +68,21 @@ export default function Page() {
       </ol>
 
       <CodeNode title="a project" className="mt-8">
-        <span className="text-paper">coordinator</span>
-        <span className="text-slate">{"                  "}</span>
-        <span className="text-sand">claude-code:claude-opus-5-5</span>
+        <span className="text-ink">coordinator</span>
+        <span className="text-dim">{"                  "}</span>
+        <span className="text-amber">claude-code:claude-opus-5-5</span>
         {"\n  "}
-        <span className="text-mint">Add Apple Pay to checkout</span>
-        <span className="text-slate">{"   "}</span>
-        <span className="text-sand">claude-code:claude-sonnet-5-5</span>
+        <span className="text-clay">Add Apple Pay to checkout</span>
+        <span className="text-dim">{"   "}</span>
+        <span className="text-amber">claude-code:claude-sonnet-5-5</span>
         {"\n  "}
-        <span className="text-mint">Audit accessibility</span>
-        <span className="text-slate">{"         "}</span>
-        <span className="text-sand">google:gemini-3.1-pro</span>
+        <span className="text-clay">Audit accessibility</span>
+        <span className="text-dim">{"         "}</span>
+        <span className="text-amber">google:gemini-3.1-pro</span>
         {"\n  "}
-        <span className="text-mint">Speed up the cart API</span>
-        <span className="text-slate">{"       "}</span>
-        <span className="text-sand">codex:gpt-6.3-astra</span>
+        <span className="text-clay">Speed up the cart API</span>
+        <span className="text-dim">{"       "}</span>
+        <span className="text-amber">codex:gpt-6.3-astra</span>
       </CodeNode>
 
       <h2 id="pages">Every page</h2>
@@ -96,7 +96,7 @@ export default function Page() {
               .map((entry) => (
                 <Card
                   key={entry.href}
-                  className="relative transition-colors hover:border-slate/50"
+                  className="relative transition-colors hover:border-dim/50"
                 >
                   <CardHeader>
                     <CardTitle>
@@ -104,10 +104,10 @@ export default function Page() {
                           over it rather than being a word inside it. */}
                       <Link
                         href={entry.href}
-                        className="flex items-center gap-1.5 after:absolute after:inset-0 after:rounded-xl focus-visible:ring-2 focus-visible:ring-mint focus-visible:outline-none"
+                        className="flex items-center gap-1.5 after:absolute after:inset-0 after:rounded-xl focus-visible:ring-2 focus-visible:ring-clay focus-visible:outline-none"
                       >
                         {entry.title}
-                        <ArrowRightIcon className="size-3.5 text-slate" />
+                        <ArrowRightIcon className="size-3.5 text-dim" />
                       </Link>
                     </CardTitle>
                     <CardDescription>{entry.lede}</CardDescription>

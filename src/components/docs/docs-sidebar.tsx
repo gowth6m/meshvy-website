@@ -42,7 +42,7 @@ export default function DocsSidebar() {
           href="/"
           onClick={close}
           aria-label={`${site.name} home`}
-          className="inline-flex w-fit rounded-md focus-visible:ring-2 focus-visible:ring-mint focus-visible:outline-none"
+          className="inline-flex w-fit rounded-md focus-visible:ring-2 focus-visible:ring-clay focus-visible:outline-none"
         >
           <Wordmark />
         </Link>
@@ -52,7 +52,7 @@ export default function DocsSidebar() {
         {docsNav.map((group) => (
           <SidebarGroup key={group.title}>
             {/* The same mono label the app puts over a list in its sidebar. */}
-            <SidebarGroupLabel className="font-mono text-[0.6875rem] tracking-[0.16em] text-slate uppercase">
+            <SidebarGroupLabel className="font-mono text-[0.6875rem] tracking-[0.16em] text-dim uppercase">
               {group.title}
             </SidebarGroupLabel>
             <SidebarGroupContent>
@@ -62,7 +62,7 @@ export default function DocsSidebar() {
                     <SidebarMenuButton
                       asChild
                       isActive={pathname === entry.href}
-                      className="data-[active=true]:text-mint"
+                      className="data-[active=true]:text-clay"
                     >
                       <Link href={entry.href} onClick={close}>
                         {entry.title}
@@ -86,7 +86,7 @@ export default function DocsSidebar() {
                 { label: "Releases", href: site.releases },
               ].map((link) => (
                 <SidebarMenuItem key={link.href}>
-                  <SidebarMenuButton asChild className="text-slate">
+                  <SidebarMenuButton asChild className="text-dim">
                     <a href={link.href} {...externalLink(link.label)}>
                       {link.label}
                       <ArrowUpRightIcon className="ms-auto size-3.5 opacity-60" />
@@ -106,7 +106,7 @@ export default function DocsSidebar() {
             <ArrowDownIcon data-icon="inline-end" />
           </a>
         </Button>
-        <p className="text-center font-mono text-[0.6875rem] text-slate">
+        <p className="text-center font-mono text-[0.6875rem] text-dim">
           {site.platform}
         </p>
       </SidebarFooter>

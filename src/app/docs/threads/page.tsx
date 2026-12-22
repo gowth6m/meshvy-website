@@ -26,17 +26,17 @@ export default function Page() {
         pull request.
       </p>
       <CodeNode title="on disk" className="mt-6">
-        <span className="text-paper">~/.meshvy/projects/p-4k2…/threads/</span>
+        <span className="text-ink">~/.meshvy/projects/p-4k2…/threads/</span>
         {"\n  "}
-        <span className="text-mint">t-ab12x9q/</span>
+        <span className="text-clay">t-ab12x9q/</span>
         {"\n    "}
-        <span className="text-mint">shop-web/</span>
-        <span className="text-slate"> → on </span>
-        <span className="text-sand">meshvy/add-apple-pay-ab12</span>
+        <span className="text-clay">shop-web/</span>
+        <span className="text-dim"> → on </span>
+        <span className="text-amber">meshvy/add-apple-pay-ab12</span>
         {"\n    "}
-        <span className="text-mint">shop-api/</span>
-        <span className="text-slate"> → on </span>
-        <span className="text-sand">meshvy/add-apple-pay-ab12</span>
+        <span className="text-clay">shop-api/</span>
+        <span className="text-dim"> → on </span>
+        <span className="text-amber">meshvy/add-apple-pay-ab12</span>
       </CodeNode>
       <p>
         With one repository, the thread works straight in its worktree; with

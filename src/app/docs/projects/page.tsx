@@ -81,10 +81,10 @@ export default function Page() {
           <TableBody>
             {settings.map((setting) => (
               <TableRow key={setting.name}>
-                <TableCell className="align-top text-paper">
+                <TableCell className="align-top text-ink">
                   {setting.name}
                 </TableCell>
-                <TableCell className="whitespace-normal text-slate">
+                <TableCell className="whitespace-normal text-dim">
                   {setting.detail}
                 </TableCell>
               </TableRow>
@@ -117,8 +117,8 @@ export default function Page() {
           <TableBody>
             {groups.map((group) => (
               <TableRow key={group.name}>
-                <TableCell className="text-paper">{group.name}</TableCell>
-                <TableCell className="whitespace-normal text-slate">
+                <TableCell className="text-ink">{group.name}</TableCell>
+                <TableCell className="whitespace-normal text-dim">
                   {group.detail}
                 </TableCell>
               </TableRow>

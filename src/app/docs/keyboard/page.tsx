@@ -29,8 +29,8 @@ export default function Page() {
           <TableBody>
             {shortcuts.map((shortcut) => (
               <TableRow key={shortcut.action}>
-                <TableCell className="text-paper">{shortcut.action}</TableCell>
-                <TableCell className="text-end font-mono text-[0.8125rem] text-mint">
+                <TableCell className="text-ink">{shortcut.action}</TableCell>
+                <TableCell className="text-end font-mono text-[0.8125rem] text-clay">
                   {shortcut.keys}
                 </TableCell>
               </TableRow>

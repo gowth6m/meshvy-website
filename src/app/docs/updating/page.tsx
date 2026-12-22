@@ -62,13 +62,13 @@ export default function Page() {
       </p>
 
       <CodeNode className="mt-6">
-        <span className="text-slate">
+        <span className="text-dim">
           /Applications/Meshvy.app/Contents/Resources/uninstall.sh{" "}
         </span>
-        <span className="text-mint">--dry-run</span>
-        <span className="text-slate"> # look first</span>
+        <span className="text-clay">--dry-run</span>
+        <span className="text-dim"> # look first</span>
         {"\n"}
-        <span className="text-slate">
+        <span className="text-dim">
           /Applications/Meshvy.app/Contents/Resources/uninstall.sh
         </span>
       </CodeNode>
@@ -90,10 +90,10 @@ export default function Page() {
           <TableBody>
             {flags.map((flag) => (
               <TableRow key={flag.flag}>
-                <TableCell className="font-mono text-[0.8125rem] text-mint">
+                <TableCell className="font-mono text-[0.8125rem] text-clay">
                   {flag.flag}
                 </TableCell>
-                <TableCell className="text-slate">{flag.detail}</TableCell>
+                <TableCell className="text-dim">{flag.detail}</TableCell>
               </TableRow>
             ))}
           </TableBody>

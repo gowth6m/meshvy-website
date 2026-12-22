@@ -22,7 +22,7 @@ const traits = [
     icon: TerminalIcon,
     title: "Your CLIs, your subscriptions",
     detail:
-      "Claude Code, Codex and Antigravity run headless with your own sign-in. Meshvy hands them its project tools through an MCP server built into the app.",
+      "Claude Code, Codex, Antigravity and Grok Build run headless with your own sign-in. Meshvy hands them its project tools through an MCP server built into the app.",
   },
   {
     icon: ShieldCheckIcon,
@@ -64,11 +64,11 @@ export default function Mac() {
           {traits.map((trait, index) => (
             <Reveal key={trait.title} delay={index * 0.06}>
               <div className="border-t border-hair pt-5">
-                <trait.icon className="size-4 text-mint" />
-                <p className="mt-4 font-display text-[0.9375rem] font-semibold tracking-[-0.015em] text-paper">
+                <trait.icon className="size-4 text-clay" />
+                <p className="mt-4 font-display text-[0.9375rem] font-semibold tracking-[-0.015em] text-ink">
                   {trait.title}
                 </p>
-                <p className="mt-1.5 text-sm text-slate">{trait.detail}</p>
+                <p className="mt-1.5 text-sm text-dim">{trait.detail}</p>
               </div>
             </Reveal>
           ))}
@@ -88,19 +88,19 @@ export default function Mac() {
                   key={shortcut.keys}
                   className="flex items-baseline gap-4 border-b border-hair/60 py-4"
                 >
-                  <kbd className="w-12 shrink-0 font-mono text-[0.8125rem] text-mint">
+                  <kbd className="w-12 shrink-0 font-mono text-[0.8125rem] text-clay">
                     {shortcut.keys}
                   </kbd>
-                  <span className="text-sm text-slate">{shortcut.label}</span>
+                  <span className="text-sm text-dim">{shortcut.label}</span>
                 </li>
               ))}
             </ul>
 
-            <p className="mt-8 max-w-2xl text-sm text-slate">
+            <p className="mt-8 max-w-2xl text-sm text-dim">
               The rest is in{" "}
               <a
                 href={site.docs}
-                className="rounded-sm text-mint underline decoration-mint/40 underline-offset-4 transition-colors hover:decoration-mint focus-visible:ring-2 focus-visible:ring-mint focus-visible:outline-none"
+                className="rounded-sm text-clay underline decoration-clay/40 underline-offset-4 transition-colors hover:decoration-clay focus-visible:ring-2 focus-visible:ring-clay focus-visible:outline-none"
               >
                 the docs
               </a>
