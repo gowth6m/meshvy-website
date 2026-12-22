@@ -8,28 +8,28 @@ import { site } from "@/lib/site"
 
 const HREF = "/docs/safety"
 
-const nevers = ["push", "merge", "rebase", "rewrite history", "commit for you"]
+const nevers = ["push", "merge", "rebase", "rewrite history"]
 
 const guarantees = [
   {
-    title: "Two write commands, both of which you ask for",
+    title: "One write command, for each thread",
     detail:
-      "The only git that writes is worktree add and worktree remove. Everything else Meshvy does to a repository is reading.",
+      "The only git Meshvy itself runs that writes is worktree add, once per thread, on a new meshvy/… branch. Your own checkout is never switched or changed.",
   },
   {
-    title: "Inspection never contends with an agent",
+    title: "Threads never share a checkout",
     detail:
-      "Reads run with GIT_OPTIONAL_LOCKS=0, so looking at a tree cannot block the agent working in it — or be blocked by it.",
+      "Each one works in its own worktree, so two agents can't edit the same files under each other, or under you.",
   },
   {
-    title: "Closing a workspace keeps its checkouts",
+    title: "Keys stay in your keychain",
     detail:
-      "Archiving takes it off the board and leaves every worktree registered and every branch where it is. Deleting is a separate choice, and it asks.",
+      "API keys are saved in the macOS login keychain and sent only to their own provider. Signed-in CLIs keep their own credentials.",
   },
   {
     title: "The uninstaller refuses to lose work",
     detail:
-      "It leaves alone any checkout holding uncommitted or unpushed work, and tells you which and why.",
+      "It hands each worktree back with git worktree remove, but leaves alone any checkout holding uncommitted or unpushed work, and tells you which and why.",
   },
 ]
 
@@ -40,9 +40,9 @@ export default function Page() {
     <DocPage href={HREF}>
       <p>
         Your repositories are the one thing here that is genuinely
-        irreplaceable. Meshvy treats them as read-only except where you have
-        explicitly said otherwise, and there are only two places where that
-        applies.
+        irreplaceable. Meshvy itself only ever adds a worktree for a thread.
+        What happens inside that worktree is up to the agent, which is the part
+        worth reading below.
       </p>
 
       <h2 id="never">What it never does</h2>
@@ -52,7 +52,7 @@ export default function Page() {
             <Badge
               variant="secondary"
               // A hairline through the word: the action is cut, not absent.
-              className="relative font-mono text-slate before:absolute before:inset-x-2 before:top-1/2 before:h-px before:bg-slate/60"
+              className="relative font-mono text-dim before:absolute before:inset-x-2 before:top-1/2 before:h-px before:bg-dim/60"
             >
               {never}
             </Badge>
@@ -67,9 +67,9 @@ export default function Page() {
             key={guarantee.title}
             className="mt-0 flex gap-4 rounded-xl border border-hair bg-panel p-5"
           >
-            <CheckIcon className="mt-0.5 size-4 shrink-0 text-mint" />
+            <CheckIcon className="mt-0.5 size-4 shrink-0 text-clay" />
             <div>
-              <p className="mt-0 font-display text-[0.9375rem] font-semibold tracking-[-0.015em] text-paper">
+              <p className="mt-0 font-display text-[0.9375rem] font-semibold tracking-[-0.015em] text-ink">
                 {guarantee.title}
               </p>
               <p className="mt-1.5 text-sm">{guarantee.detail}</p>
@@ -80,12 +80,29 @@ export default function Page() {
 
       <h2 id="agents">What an agent can still do</h2>
       <p>
-        Meshvy does not write to your repositories, but the agents it runs are
-        Claude Code, and they do what Claude Code does: edit files, run
-        commands, and commit if you have asked them to. The permission mode on
-        an agent card is what governs that, and it is fixed when the session
-        launches — ⇧⇥ cycles it inside the session, or restart the agent from
-        the same menu.
+        The agents Meshvy runs edit files, run commands, and commit or push if
+        their instructions or your message ask them to. Each project has one
+        setting that governs how freely: <strong>allow commands</strong>, on by
+        default.
+      </p>
+      <ul>
+        <li>
+          <strong>On:</strong> Claude Code runs with{" "}
+          <code>--permission-mode bypassPermissions</code>, Codex in its{" "}
+          <code>workspace-write</code> sandbox, Antigravity with{" "}
+          <code>--dangerously-skip-permissions</code>, Grok Build with{" "}
+          <code>--always-approve</code>, and API models may run shell commands
+          in the thread&rsquo;s folder. Nothing stops to ask.
+        </li>
+        <li>
+          <strong>Off:</strong> Claude Code and Antigravity may only edit files,
+          Codex is read-only, and API models get no command tool.
+        </li>
+      </ul>
+      <p>
+        Put the rules you want kept, such as &ldquo;never push&rdquo;, in the
+        project&rsquo;s instructions: every turn, on every model, starts from
+        them.
       </p>
 
       <h2 id="licence">Licence</h2>

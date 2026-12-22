@@ -2,14 +2,14 @@ import { Fragment } from "react"
 import Image from "next/image"
 import { ArrowDownIcon } from "lucide-react"
 
-import HeroMesh from "@/components/elements/hero-mesh"
 import InstallCommand from "@/components/elements/install-command"
+import ThemedShot from "@/components/elements/themed-shot"
 import { Button } from "@/components/ui/button"
 import { site } from "@/lib/site"
 
 // Set as one string and split here, so the claim stays one editable sentence
 // rather than a list of words somebody has to reassemble to read.
-const HEADLINE = "The infinite canvas for orchestrating AI agents"
+const HEADLINE = "One workspace for every AI model"
 
 // 45ms a word: long enough to read as a sequence, short enough that the whole
 // line — the page's largest paint — is up inside a second.
@@ -30,25 +30,46 @@ export default function Hero() {
     // hard line. `clip` leaves the other axis visible, which `hidden` cannot.
     <section className="relative isolate overflow-x-clip pt-32 pb-16 md:pt-40 md:pb-24">
       {/*
-        The backdrop: the app's own canvas, live. Nodes in the margins, edges
-        drawing themselves in as the page lands, and work moving along them.
-        Masked away from the centre so it never competes with the claim.
+        The backdrop: one knot, many threads, which is the product in a
+        picture. Each theme gets its own render (charcoal or paper), masked
+        into the page so it has no edge and never competes with the claim.
       */}
-      {/* Only from md up: the mesh lives in the page's side margins, and a
-          phone has none — `slice` crops a 390px window straight through the
-          masked-out centre and leaves one stray arc under the nav. */}
-      <HeroMesh className="absolute inset-x-0 top-0 -z-10 hidden h-[54rem] md:block" />
-
-      {/* The mint light under the canvas, drifting. It is the same colour the
-          board below is lit with, so the two read as one light source. */}
       <div
         aria-hidden
-        className="pointer-events-none absolute -top-40 left-1/2 -z-10 h-[32rem] w-[52rem] -translate-x-1/2 animate-haze rounded-full opacity-70 blur-3xl motion-reduce:animate-none"
+        className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[46rem] md:h-[56rem]"
         style={{
-          background:
-            "radial-gradient(ellipse at center, color-mix(in oklab, var(--color-mint) 14%, transparent), transparent 68%)",
+          maskImage:
+            "radial-gradient(ellipse 70% 85% at 50% 18%, #000 30%, transparent 78%)",
+          WebkitMaskImage:
+            "radial-gradient(ellipse 70% 85% at 50% 18%, #000 30%, transparent 78%)",
         }}
-      />
+      >
+        <Image
+          src="/art/threads-light.webp"
+          alt=""
+          fill
+          priority
+          sizes="100vw"
+          className="object-cover object-top opacity-70 dark:hidden"
+        />
+        <Image
+          src="/art/threads-dark.webp"
+          alt=""
+          fill
+          priority
+          sizes="100vw"
+          className="hidden object-cover object-top opacity-80 dark:block"
+        />
+        {/* A pool of the page's own ground behind the type, so the
+            threads pass under the headline without crossing the lede. */}
+        <div
+          className="absolute inset-x-0 top-[6rem] h-[26rem] md:top-[8rem]"
+          style={{
+            background:
+              "radial-gradient(ellipse 34% 48% at 50% 50%, color-mix(in oklab, var(--color-ground) 82%, transparent), transparent)",
+          }}
+        />
+      </div>
 
       <div className="container">
         {/*
@@ -79,13 +100,11 @@ export default function Hero() {
             ))}
           </h1>
 
-          {/* "its own worktree", not "its own branch": the branch is the one
-              thing every repository here shares — see the model section, which
-              exists to make exactly that point. */}
-          <p className="enter mx-auto mt-5 max-w-2xl text-base text-slate delay-300 md:text-lg">
-            Orchestrate AI agents across multiple repositories, each with its
-            own worktree and terminal, all connected in one seamless workspace.
-            Build, manage, and ship in parallel.
+          <p className="enter mx-auto mt-5 max-w-2xl text-base text-dim delay-300 md:text-lg">
+            A multi-model workspace for your Mac. Talk to a coordinator; it
+            starts a thread for each piece of work, and each one runs on the
+            model that suits it: Claude, GPT, Gemini, Grok, anything on
+            OpenRouter, or a local model.
           </p>
 
           {/* gap-9 matches the mt-9 above the command, so the box sits in
@@ -106,17 +125,16 @@ export default function Hero() {
           </div>
 
           {/* What the eyebrow used to claim, said where requirements belong. */}
-          <p className="enter mt-5 font-mono text-xs text-slate delay-700">
-            macOS 14 and later, Apple Silicon and Intel. You bring Claude Code.
+          <p className="enter mt-5 font-mono text-xs text-dim delay-700">
+            macOS 14 and later, Apple Silicon and Intel. You bring a signed-in
+            agent CLI or an API key.
           </p>
         </div>
       </div>
 
       {/*
-        The board, framed the way the app frames a node and lit from underneath,
-        so the first thing on the page is the thing you are installing. It
-        arrives tilted and levels off, which is what makes it read as a surface
-        being set down on the canvas rather than a picture fading up.
+        The window, framed the way the app frames a panel and lit from underneath,
+        so the first thing on the page is the thing you are installing.
       */}
       <div
         className="enter-board container mt-14 md:mt-20"
@@ -127,11 +145,11 @@ export default function Hero() {
             bloom rides this wrapper, never the figure, which clips. */}
         <div className="bloom mx-auto max-w-6xl">
           <figure className="node overflow-hidden p-1.5 md:p-2">
-            <Image
-              src="/shots/board.png"
-              alt="The Meshvy canvas: a payments-revamp workspace across the api, web and worker repositories, the coordinator with threads working in two of them, and a browser node running the app they are changing."
-              width={3200}
-              height={1520}
+            <ThemedShot
+              name="queue"
+              alt="A Meshvy project: the coordinator's chat on the left, having started three threads on Claude Sonnet, Gemini and GPT, and on the right a GPT thread working through its checklist with a message queued for its next turn."
+              width={2880}
+              height={1368}
               priority
               sizes="(min-width: 1024px) 72rem, 100vw"
               className="rounded-md md:rounded-sm"

@@ -29,7 +29,7 @@ export default function SectionHeading({
       {lede && (
         <p
           className={cn(
-            "mt-6 max-w-xl text-[1.0625rem] text-slate",
+            "mt-6 max-w-xl text-[1.0625rem] text-dim",
             align === "center" && "mx-auto"
           )}
         >

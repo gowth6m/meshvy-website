@@ -49,11 +49,11 @@ export default function InstallCommand({ className }: { className?: string }) {
     <div
       className={cn(
         "group flex items-start gap-2 rounded-xl border border-hair bg-panel py-2 ps-3 pe-2 text-start lg:items-center",
-        "transition-colors duration-200 focus-within:border-mint/60 hover:border-slate/50",
+        "transition-colors duration-200 focus-within:border-clay/60 hover:border-dim/50",
         className
       )}
     >
-      <span aria-hidden className="font-mono text-sm leading-9 text-mint">
+      <span aria-hidden className="font-mono text-sm leading-9 text-clay">
         $
       </span>
       {/* Wraps where there is no room and sits on one line where there is, so
@@ -62,17 +62,17 @@ export default function InstallCommand({ className }: { className?: string }) {
           that it wraps rather than running under the copy button. */}
       <code
         ref={command}
-        className="min-w-0 flex-1 py-2 font-mono text-xs leading-5 break-words whitespace-pre-wrap text-paper/90 lg:overflow-x-auto lg:py-0 lg:text-[0.78125rem] lg:whitespace-nowrap"
+        className="min-w-0 flex-1 py-2 font-mono text-xs leading-5 break-words whitespace-pre-wrap text-ink/90 lg:overflow-x-auto lg:py-0 lg:text-[0.78125rem] lg:whitespace-nowrap"
       >
         {site.install}
       </code>
       <button
         type="button"
         onClick={copy}
-        className="inline-flex size-9 shrink-0 items-center justify-center rounded-md text-slate transition-colors hover:bg-raised hover:text-paper focus-visible:ring-2 focus-visible:ring-mint focus-visible:outline-none"
+        className="inline-flex size-9 shrink-0 items-center justify-center rounded-md text-dim transition-colors hover:bg-raised hover:text-ink focus-visible:ring-2 focus-visible:ring-clay focus-visible:outline-none"
       >
         {state === "copied" ? (
-          <CheckIcon className="size-4 text-mint" />
+          <CheckIcon className="size-4 text-clay" />
         ) : (
           <CopyIcon className="size-4" />
         )}

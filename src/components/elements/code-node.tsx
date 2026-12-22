@@ -24,7 +24,7 @@ export default function CodeNode({
     <div className={cn("node min-w-0 overflow-hidden", className)}>
       {title && (
         <div className="node-bar">
-          <span className="font-mono text-[0.6875rem] tracking-[0.1em] text-slate uppercase">
+          <span className="font-mono text-[0.6875rem] tracking-[0.1em] text-dim uppercase">
             {title}
           </span>
           {meta && <span className="ms-auto">{meta}</span>}

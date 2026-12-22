@@ -3,6 +3,7 @@ import { ArrowDownIcon, ArrowUpRightIcon } from "lucide-react"
 
 import InstallCommand from "@/components/elements/install-command"
 import Reveal from "@/components/elements/reveal"
+import ThemedShot from "@/components/elements/themed-shot"
 import { Button } from "@/components/ui/button"
 import { site } from "@/lib/site"
 import { externalLink } from "@/lib/utils"
@@ -13,9 +14,9 @@ const needs = [
     detail: "Universal — one build for Apple Silicon and Intel.",
   },
   {
-    term: "Claude Code, signed in",
+    term: "One way to run a model",
     detail:
-      "Meshvy drives the claude CLI rather than the API, so install it first.",
+      "A Claude, ChatGPT, Google or Grok subscription signed in through the lab's own CLI, or an API key for Anthropic, OpenAI, Google, xAI, OpenRouter, or a local server.",
     link: { label: "Get Claude Code", href: site.claudeCode },
   },
   {
@@ -32,15 +33,33 @@ export default function Install() {
         <Reveal>
           <div className="bloom">
             <div className="node overflow-hidden">
-              <div className="px-6 pt-12 pb-10 text-center md:px-12 md:pt-16">
+              <div className="relative isolate px-6 pt-12 pb-10 text-center md:px-12 md:pt-16">
+                {/* A clay dawn behind the call to action, rendered for each
+                    theme so it rises out of the card's own surface. */}
+                <div aria-hidden className="absolute inset-0 -z-10">
+                  <Image
+                    src="/art/glow-light.webp"
+                    alt=""
+                    fill
+                    sizes="(min-width: 1280px) 76rem, 100vw"
+                    className="object-cover object-bottom opacity-45 dark:hidden"
+                  />
+                  <Image
+                    src="/art/glow-dark.webp"
+                    alt=""
+                    fill
+                    sizes="(min-width: 1280px) 76rem, 100vw"
+                    className="hidden object-cover object-bottom opacity-35 dark:block"
+                  />
+                </div>
                 <p className="eyebrow justify-center">install</p>
                 <h2 className="mx-auto mt-4 max-w-xl">
-                  Meshvy starts empty. You add the repos.
+                  Make a project. Ask for something.
                 </h2>
-                <p className="mx-auto mt-5 max-w-lg text-[1.0625rem] text-slate">
+                <p className="mx-auto mt-5 max-w-lg text-[1.0625rem] text-dim">
                   One command: it downloads the latest release, checks it
                   against the published SHA-256 and installs it to{" "}
-                  <span className="font-mono text-sm text-sand">
+                  <span className="font-mono text-sm text-amber">
                     /Applications
                   </span>
                   . Run it again to update.
@@ -68,10 +87,10 @@ export default function Install() {
                 <dl className="mx-auto mt-12 grid max-w-3xl gap-6 text-start sm:grid-cols-3">
                   {needs.map((need) => (
                     <div key={need.term} className="border-t border-hair pt-4">
-                      <dt className="font-mono text-xs text-paper">
+                      <dt className="font-mono text-xs text-ink">
                         {need.term}
                       </dt>
-                      <dd className="mt-2 text-sm text-slate">
+                      <dd className="mt-2 text-sm text-dim">
                         {need.detail}
                         {need.link && (
                           <>
@@ -79,7 +98,7 @@ export default function Install() {
                             <a
                               href={need.link.href}
                               {...externalLink(need.link.label)}
-                              className="rounded-sm text-mint underline decoration-mint/40 underline-offset-4 transition-colors hover:decoration-mint focus-visible:ring-2 focus-visible:ring-mint focus-visible:outline-none"
+                              className="rounded-sm text-clay underline decoration-clay/40 underline-offset-4 transition-colors hover:decoration-clay focus-visible:ring-2 focus-visible:ring-clay focus-visible:outline-none"
                             >
                               {need.link.label}
                             </a>
@@ -95,11 +114,11 @@ export default function Install() {
               {/* Inset by the node's padding, so its corners sit concentric
                   with the node's own: outer radius minus the inset. */}
               <figure className="mx-1.5 mb-1.5 overflow-hidden rounded-md border-t border-hair md:mx-2 md:mb-2 md:rounded-sm">
-                <Image
-                  src="/shots/empty.png"
-                  alt="Meshvy on first launch: an empty canvas with a prompt to create a workspace."
-                  width={3000}
-                  height={1880}
+                <ThemedShot
+                  name="thread"
+                  alt="A Meshvy thread running on Gemini asks whether to fix nine contrast issues or file them, with its checklist above the question and the coordinator's chat beside it."
+                  width={2880}
+                  height={1368}
                   sizes="(min-width: 1024px) 72rem, 100vw"
                 />
               </figure>

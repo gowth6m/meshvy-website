@@ -16,11 +16,11 @@ export default function NotFoundPage() {
     >
       <Mark className="size-9" />
       <h1 className="mt-8 text-4xl md:text-5xl">No node here.</h1>
-      <p className="mt-4 max-w-sm text-slate">
-        That page is not on the board. The link is broken, or it has moved.
+      <p className="mt-4 max-w-sm text-dim">
+        That page is not here. The link is broken, or it has moved.
       </p>
       <Button asChild className="mt-8">
-        <Link href="/">Back to the canvas</Link>
+        <Link href="/">Back to the home page</Link>
       </Button>
     </main>
   )

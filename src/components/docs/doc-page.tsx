@@ -19,10 +19,10 @@ export default function DocPage({ href, children }: DocPageProps) {
   return (
     <div className="mx-auto w-full max-w-3xl px-5 py-12 md:px-8 md:py-16">
       <header>
-        <h1 className="font-display text-[2.25rem] leading-[1.05] font-semibold tracking-[-0.035em] text-paper md:text-[2.75rem]">
+        <h1 className="font-display text-[2.25rem] leading-[1.05] font-semibold tracking-[-0.035em] text-ink md:text-[2.75rem]">
           {entry.title}
         </h1>
-        <p className="mt-4 text-[1.0625rem] text-slate">{entry.lede}</p>
+        <p className="mt-4 text-[1.0625rem] text-dim">{entry.lede}</p>
       </header>
 
       <div className="docs-prose mt-12">{children}</div>
@@ -57,13 +57,13 @@ function PagerLink({
     <Link
       href={entry.href}
       className={cn(
-        "flex h-full flex-col gap-1 rounded-xl border border-hair bg-panel p-4 transition-colors hover:border-slate/50 focus-visible:ring-2 focus-visible:ring-mint focus-visible:outline-none",
+        "flex h-full flex-col gap-1 rounded-xl border border-hair bg-panel p-4 transition-colors hover:border-dim/50 focus-visible:ring-2 focus-visible:ring-clay focus-visible:outline-none",
         isNext && "text-end"
       )}
     >
       <span
         className={cn(
-          "flex items-center gap-1.5 font-mono text-[0.6875rem] tracking-[0.16em] text-slate uppercase",
+          "flex items-center gap-1.5 font-mono text-[0.6875rem] tracking-[0.16em] text-dim uppercase",
           isNext && "justify-end"
         )}
       >
@@ -71,7 +71,7 @@ function PagerLink({
         {direction}
         {isNext && <ArrowRightIcon className="size-3" />}
       </span>
-      <span className="font-display font-semibold tracking-[-0.02em] text-paper">
+      <span className="font-display font-semibold tracking-[-0.02em] text-ink">
         {entry.title}
       </span>
     </Link>

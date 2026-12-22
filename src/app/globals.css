@@ -3,25 +3,34 @@
 @import "shadcn/tailwind.css";
 
 /*
-  Meshvy's palette is not invented here — it is the brand mark's own three
-  colours, which are Night Owl's: #011627 behind everything, #D6DEEB for type,
-  and #64FFDA on the one node in the middle of the M. The surfaces between void
-  and hairline are steps along that same navy, so a screenshot of the app
-  dropped onto the page belongs there rather than floating on a background
-  that fights it.
+  Meshvy's palette is the app's own (DesignSystem/Theme.swift): warm off-white
+  paper and near-black ink in light, a warm charcoal in dark, and Claude's clay
+  as the one accent in both. The site follows the system appearance, the way
+  the app does on "Match System", so a screenshot of the app in either theme
+  lands on the surface it was drawn on.
 
-  Two accents, and only two. Mint is the brand and anything live, clean or
-  actionable; sand is a string — a branch name, a path you would type.
+  Two accents, and only two. Clay is the brand and anything live or
+  actionable; amber is a string: a model id, a path you would type.
+
+  The values below are dark; the light ones are set on :root further down,
+  under prefers-color-scheme. Utilities read the variables, so one override
+  re-themes every class.
 */
 @theme {
-  --color-void: #011627; /* the canvas itself */
-  --color-panel: #082438; /* a node on the canvas */
-  --color-raised: #0e3047; /* a well inside a node */
-  --color-hair: #1d3b53; /* hairlines, borders, edges */
-  --color-mint: #64ffda; /* the mark's centre node — the primary */
-  --color-sand: #ecc48d; /* a branch name, a string */
-  --color-paper: #d6deeb; /* body copy */
-  --color-slate: #7e97b3; /* everything secondary */
+  --color-ground: #262624; /* the window's canvas */
+  --color-panel: #30302e; /* a surface on it: a card, a message */
+  --color-raised: #3a3937; /* a well inside a surface */
+  --color-hair: #3e3d3a; /* hairlines, borders, edges */
+  --color-clay: #d97757; /* the accent */
+  --color-amber: #d4a24c; /* a model id, a string */
+  --color-ink: #eceae3; /* body copy */
+  --color-dim: #aaa79d; /* everything secondary */
+  --color-sage: #7fa88e;
+  --color-sky: #7ea6d8;
+  --color-rose: #e0707a;
+  --color-lilac: #b09adb;
+  --color-on-clay: #ffffff;
+  --shadow-color: #0c0b0a;
 
   --font-display: var(--font-host-grotesk);
   --font-text: var(--font-host-grotesk);
@@ -30,31 +39,7 @@
   --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-swift: cubic-bezier(0.77, 0, 0.175, 1);
 
-  --animate-draw: draw 1.4s var(--ease-soft) both;
-  --animate-node-in: node-in 0.55s var(--ease-soft) both;
   --animate-pulse-node: pulse-node 3.2s var(--ease-soft) infinite;
-  --animate-drift: drift 15s ease-in-out infinite;
-  --animate-haze: haze 19s ease-in-out infinite;
-
-  @keyframes draw {
-    from {
-      stroke-dashoffset: 1;
-    }
-    to {
-      stroke-dashoffset: 0;
-    }
-  }
-  /* Cards fade in behind the wires that are drawing toward them. Opacity only:
-     the cluster above them owns the transform, and two animations fighting over
-     one matrix is how a node ends up somewhere nobody put it. */
-  @keyframes node-in {
-    from {
-      opacity: 0;
-    }
-    to {
-      opacity: 1;
-    }
-  }
 
   @keyframes pulse-node {
     0%,
@@ -65,36 +50,6 @@
     50% {
       opacity: 0.9;
       transform: scale(1.35);
-    }
-  }
-
-  /* A node on an infinite canvas is never quite still — nobody has nudged it,
-     but the board breathes. Amplitudes are in SVG user units, which is why
-     they read as a few pixels at the mesh's scale and not as drift. */
-  @keyframes drift {
-    0%,
-    100% {
-      transform: translate3d(0, 0, 0);
-    }
-    33% {
-      transform: translate3d(7px, -9px, 0);
-    }
-    66% {
-      transform: translate3d(-6px, 6px, 0);
-    }
-  }
-
-  /* The mint light under the canvas, moving slowly enough that you notice it
-     only by looking away and back. */
-  @keyframes haze {
-    0%,
-    100% {
-      transform: translate3d(-3%, 0, 0) scale(1);
-      opacity: 0.5;
-    }
-    50% {
-      transform: translate3d(4%, 2%, 0) scale(1.14);
-      opacity: 0.85;
     }
   }
 
@@ -163,35 +118,57 @@
 }
 
 :root {
-  --background: var(--color-void);
-  --foreground: var(--color-paper);
+  --background: var(--color-ground);
+  --foreground: var(--color-ink);
   --card: var(--color-panel);
-  --card-foreground: var(--color-paper);
+  --card-foreground: var(--color-ink);
   --popover: var(--color-panel);
-  --popover-foreground: var(--color-paper);
-  /* Mint carries the primary action, with the void back on top of it — the
-     app-icon's own pairing, and the highest-contrast thing on the page. */
-  --primary: var(--color-mint);
-  --primary-foreground: var(--color-void);
+  --popover-foreground: var(--color-ink);
+  /* Clay carries the primary action with white on it, as the app's send
+     button and selected options do. */
+  --primary: var(--color-clay);
+  --primary-foreground: var(--color-on-clay);
   --secondary: var(--color-raised);
-  --secondary-foreground: var(--color-paper);
+  --secondary-foreground: var(--color-ink);
   --muted: var(--color-raised);
-  --muted-foreground: var(--color-slate);
+  --muted-foreground: var(--color-dim);
   --accent: var(--color-raised);
-  --accent-foreground: var(--color-paper);
+  --accent-foreground: var(--color-ink);
   --destructive: #e5736b;
   --border: var(--color-hair);
-  --input: #27496a;
-  --ring: var(--color-mint);
+  --input: #4d4b47;
+  --ring: var(--color-clay);
   --radius: 0.625rem;
   /* The docs sidebar is a panel on the canvas, like a node in the app: one
      step up from the void it sits on, divided from it by a hairline. */
   --sidebar: var(--color-panel);
-  --sidebar-foreground: var(--color-paper);
+  --sidebar-foreground: var(--color-ink);
   --sidebar-accent: var(--color-raised);
-  --sidebar-accent-foreground: var(--color-paper);
+  --sidebar-accent-foreground: var(--color-ink);
   --sidebar-border: var(--color-hair);
-  --sidebar-ring: var(--color-mint);
+  --sidebar-ring: var(--color-clay);
+}
+
+/* The light theme: paper and ink, with the deeper clay the app uses on a
+   light background so the accent holds its contrast against white. */
+@media (prefers-color-scheme: light) {
+  :root {
+    --color-ground: #faf9f5;
+    --color-panel: #ffffff;
+    --color-raised: #f0eee6;
+    --color-hair: #e3e0d6;
+    --color-clay: #c6613f;
+    --color-amber: #a87a1f;
+    --color-ink: #1f1e1d;
+    --color-dim: #65635c;
+    --color-sage: #4f7d62;
+    --color-sky: #3f6fae;
+    --color-rose: #c0434f;
+    --color-lilac: #7a5fb5;
+    --shadow-color: #8a7f6a;
+    --input: #cfcbbf;
+    --destructive: #c0434f;
+  }
 }
 
 /* The nav pill's geometry, kept in one place so the bar and the space the hero
@@ -212,12 +189,12 @@
   }
   html {
     @apply scroll-pt-24 motion-safe:scroll-smooth;
-    color-scheme: dark;
+    color-scheme: light dark;
     /* The parts the browser draws take the palette too: the scrollbar on a
        code node, the caret and selection, any native control. */
     scrollbar-color: var(--color-hair) transparent;
-    accent-color: var(--color-mint);
-    caret-color: var(--color-mint);
+    accent-color: var(--color-clay);
+    caret-color: var(--color-clay);
   }
   body {
     @apply bg-background font-text text-foreground antialiased;
@@ -255,8 +232,8 @@
     @apply text-pretty;
   }
   ::selection {
-    background: var(--color-mint);
-    color: var(--color-void);
+    background: var(--color-clay);
+    color: var(--color-on-clay);
   }
   button:not(:disabled),
   [role="button"]:not(:disabled) {
@@ -273,7 +250,7 @@
   .canvas {
     background-image: radial-gradient(
       circle at 1px 1px,
-      color-mix(in oklab, var(--color-slate) 17%, transparent) 1px,
+      color-mix(in oklab, var(--color-dim) 17%, transparent) 1px,
       transparent 0
     );
     background-size: 28px 28px;
@@ -285,7 +262,8 @@
     @apply relative rounded-xl border border-hair bg-panel;
     box-shadow:
       0 1px 0 0 color-mix(in oklab, #fff 5%, transparent) inset,
-      0 24px 60px -24px #000;
+      0 24px 60px -24px
+        color-mix(in oklab, var(--shadow-color) 55%, transparent);
   }
 
   /* A node's title bar — the strip the app puts a name and a branch chip in. */
@@ -301,13 +279,13 @@
     on every element in every page.
   */
   .docs-prose {
-    @apply text-[0.9375rem] leading-[1.75] text-slate;
+    @apply text-[0.9375rem] leading-[1.75] text-dim;
 
     & h2 {
-      @apply mt-14 scroll-mt-24 font-display text-[1.5rem] leading-[1.2] font-semibold tracking-[-0.03em] text-paper;
+      @apply mt-14 scroll-mt-24 font-display text-[1.5rem] leading-[1.2] font-semibold tracking-[-0.03em] text-ink;
     }
     & h3 {
-      @apply mt-10 scroll-mt-24 text-[1.0625rem] font-semibold text-paper;
+      @apply mt-10 scroll-mt-24 text-[1.0625rem] font-semibold text-ink;
     }
     & p,
     & ul,
@@ -327,16 +305,16 @@
       @apply text-hair;
     }
     & strong {
-      @apply font-medium text-paper;
+      @apply font-medium text-ink;
     }
     & a {
-      @apply rounded-sm text-mint underline decoration-mint/40 underline-offset-4 transition-colors hover:decoration-mint focus-visible:ring-2 focus-visible:ring-mint focus-visible:outline-none;
+      @apply rounded-sm text-clay underline decoration-clay/40 underline-offset-4 transition-colors hover:decoration-clay focus-visible:ring-2 focus-visible:ring-clay focus-visible:outline-none;
     }
     /* A term, a path, a flag — but not a whole block, which CodeNode owns.
        clone so a two-word term that wraps gets a box on each line rather than
        one box sliced open at the line break. */
     & :not(pre) > code {
-      @apply rounded-md border border-hair bg-raised px-1.5 py-0.5 font-mono text-[0.8125rem] text-sand;
+      @apply rounded-md border border-hair bg-raised px-1.5 py-0.5 font-mono text-[0.8125rem] text-amber;
       box-decoration-break: clone;
       -webkit-box-decoration-break: clone;
     }
@@ -360,7 +338,7 @@
 
   /* The eyebrow is mono because every label in the app is. */
   .eyebrow {
-    @apply inline-flex items-center gap-2 font-mono text-[0.6875rem] tracking-[0.16em] text-slate uppercase;
+    @apply inline-flex items-center gap-2 font-mono text-[0.6875rem] tracking-[0.16em] text-dim uppercase;
   }
 
   /* Terminal and git type: branches, paths, counts, keys, commands. */
@@ -368,7 +346,7 @@
     @apply inline-flex items-center gap-1.5 rounded-md border border-hair bg-raised px-2 py-0.5 font-mono text-xs;
   }
 
-  /* The mint bloom under a board, as if the canvas were lit from beneath it.
+  /* The clay bloom under a board, as if the canvas were lit from beneath it.
      It goes on a wrapper, never on the node itself — a node clips its own
      overflow — and it spills past the bottom edge, because a glow behind an
      opaque screenshot is a glow nobody sees. */
@@ -381,7 +359,7 @@
     inset: 35% -4% -14%;
     background: radial-gradient(
       ellipse 58% 62% at 50% 72%,
-      color-mix(in oklab, var(--color-mint) 22%, transparent),
+      color-mix(in oklab, var(--color-clay) 22%, transparent),
       transparent 70%
     );
     filter: blur(64px);

@@ -30,7 +30,7 @@ export const docsNav: DocsGroup[] = [
         href: "/docs",
         lede: "What Meshvy is, what it needs, and the three ideas the rest of these pages build on.",
         description:
-          "Meshvy documentation: a native macOS app for running Claude Code agents across several repositories at once.",
+          "Meshvy documentation: a multi-model workspace for your Mac, where the coordinator and every thread can run on a different model.",
       },
       {
         title: "Install",
@@ -45,32 +45,25 @@ export const docsNav: DocsGroup[] = [
     title: "Concepts",
     entries: [
       {
-        title: "Workspaces",
-        href: "/docs/workspaces",
-        lede: "One branch, cut as a git worktree in every repository you picked, all under one folder.",
+        title: "Projects",
+        href: "/docs/projects",
+        lede: "A goal, folders, instructions and memory, and the coordinator you talk to about them.",
         description:
-          "How a Meshvy workspace cuts one branch across several repositories as git worktrees.",
+          "How a Meshvy project works: the coordinator, its folders, instructions and memory, and the Overview.",
       },
       {
-        title: "Coordinator and threads",
-        href: "/docs/agents",
-        lede: "The main chat, the threads it starts for each piece of work, and the helper it starts them with.",
+        title: "Threads",
+        href: "/docs/threads",
+        lede: "One piece of work each, in its own worktree, with a checklist and a model picked for it.",
         description:
-          "How Meshvy runs a coordinator and a Claude Code thread for each piece of work, each in a real terminal.",
+          "How Meshvy threads work: worktrees, checklists, decision cards, and how they report back to the coordinator.",
       },
       {
-        title: "The board",
-        href: "/docs/board",
-        lede: "Five kinds of node, where each one gets its facts, and the two views that read across them.",
+        title: "Models",
+        href: "/docs/models",
+        lede: "The five ways Meshvy runs a model, how to connect your accounts, and how a thread's model is chosen.",
         description:
-          "The Meshvy canvas: workspace nodes, terminals, browsers, session cards, the changes view and ⌘K.",
-      },
-      {
-        title: "Browser nodes",
-        href: "/docs/browser",
-        lede: "The running application on the canvas next to the agents building it — and drivable by them.",
-        description:
-          "Browser nodes put a real page on the Meshvy canvas, with a browser_* MCP tool set for agents.",
+          "Run Meshvy threads on Claude Code, Codex, Antigravity, Grok Build, or any model through the Anthropic, OpenAI, Gemini, xAI, OpenRouter or a local API.",
       },
     ],
   },
@@ -80,9 +73,8 @@ export const docsNav: DocsGroup[] = [
       {
         title: "Keyboard",
         href: "/docs/keyboard",
-        lede: "Every shortcut, and how panning, zooming and scrolling behave on an infinite canvas.",
-        description:
-          "Meshvy keyboard shortcuts, and how pan, zoom and scroll work on the canvas.",
+        lede: "Every shortcut in the app.",
+        description: "Meshvy keyboard shortcuts.",
       },
       {
         title: "Updating",
@@ -94,9 +86,9 @@ export const docsNav: DocsGroup[] = [
       {
         title: "Safety",
         href: "/docs/safety",
-        lede: "What Meshvy will never do to a repository, and the guarantees behind each one.",
+        lede: "What Meshvy does to your repositories, what the agents it runs may do, and how to limit them.",
         description:
-          "Meshvy never pushes, merges or rewrites history. The git commands it runs, and the ones it does not.",
+          "What Meshvy does to a repository, what agents in a thread may do, and the setting that limits them.",
       },
     ],
   },

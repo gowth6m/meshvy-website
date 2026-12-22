@@ -14,15 +14,15 @@ import { site } from "@/lib/site"
 const traits = [
   {
     icon: CpuIcon,
-    title: "Swift and SwiftUI, one dependency",
+    title: "Swift and SwiftUI, no dependencies",
     detail:
       "No Electron, no bundled browser runtime, nothing to warm up. A universal binary for Apple Silicon and Intel on macOS 14 and later.",
   },
   {
     icon: TerminalIcon,
-    title: "Real terminals, not transcripts",
+    title: "Your CLIs, your subscriptions",
     detail:
-      "Every terminal node is an actual pty driving the SwiftTerm emulator, so a scrollback stays a scrollback and a TUI still draws.",
+      "Claude Code, Codex, Antigravity and Grok Build run headless with your own sign-in. Meshvy hands them its project tools through an MCP server built into the app.",
   },
   {
     icon: ShieldCheckIcon,
@@ -34,23 +34,16 @@ const traits = [
     icon: RefreshCwIcon,
     title: "It updates itself, and can fall back",
     detail:
-      "A newer release shows up as a pill in the toolbar with its notes. If the swap ever fails the old bundle goes back, so an update cannot leave you with nothing installed.",
+      "A newer release shows up with its notes and one button. If the swap ever fails the old bundle goes back, so an update cannot leave you with nothing installed.",
   },
 ]
 
 const shortcuts = [
-  { keys: "⌘K", label: "Command palette" },
-  { keys: "⇧⌘N", label: "New workspace" },
-  { keys: "⇧⌘O", label: "Add repositories" },
-  { keys: "⇧⌘T", label: "Start or focus the coordinator" },
-  { keys: "⌘T", label: "Shell at the workspace root" },
-  { keys: "⌘B", label: "New browser" },
-  { keys: "⌥⌘A", label: "Archive the workspace" },
+  { keys: "⇧⌘N", label: "New project" },
+  { keys: "⇧⌘,", label: "Project settings" },
+  { keys: "⌘↩", label: "Send" },
   { keys: "⌥⌘N", label: "Next thread waiting on you" },
-  { keys: "⌘F", label: "Find · ⇧⌘F frames the hits" },
-  { keys: "⌘0", label: "Fit to content · ⌘1 actual size" },
-  { keys: "⌥⌘S", label: "Toggle the sidebar · ⌥⌘I the inspector" },
-  { keys: "⌘/", label: "Every shortcut, in the app" },
+  { keys: "⌘,", label: "Settings: API keys and CLIs" },
 ]
 
 export default function Mac() {
@@ -61,7 +54,7 @@ export default function Mac() {
           <SectionHeading
             eyebrow="built for mac"
             title="A native app, not a web page in a window."
-            lede="Meshvy is Swift all the way down, with one dependency and no runtime shipped beside it. It behaves like a Mac app because it is one — real ptys, real windows, and a bundle Apple has notarised."
+            lede="Meshvy is Swift all the way down, with no dependencies and no runtime shipped beside it. It behaves like a Mac app because it is one, in a bundle Apple has notarised."
           />
         </Reveal>
 
@@ -71,11 +64,11 @@ export default function Mac() {
           {traits.map((trait, index) => (
             <Reveal key={trait.title} delay={index * 0.06}>
               <div className="border-t border-hair pt-5">
-                <trait.icon className="size-4 text-mint" />
-                <p className="mt-4 font-display text-[0.9375rem] font-semibold tracking-[-0.015em] text-paper">
+                <trait.icon className="size-4 text-clay" />
+                <p className="mt-4 font-display text-[0.9375rem] font-semibold tracking-[-0.015em] text-ink">
                   {trait.title}
                 </p>
-                <p className="mt-1.5 text-sm text-slate">{trait.detail}</p>
+                <p className="mt-1.5 text-sm text-dim">{trait.detail}</p>
               </div>
             </Reveal>
           ))}
@@ -95,23 +88,19 @@ export default function Mac() {
                   key={shortcut.keys}
                   className="flex items-baseline gap-4 border-b border-hair/60 py-4"
                 >
-                  <kbd className="w-12 shrink-0 font-mono text-[0.8125rem] text-mint">
+                  <kbd className="w-12 shrink-0 font-mono text-[0.8125rem] text-clay">
                     {shortcut.keys}
                   </kbd>
-                  <span className="text-sm text-slate">{shortcut.label}</span>
+                  <span className="text-sm text-dim">{shortcut.label}</span>
                 </li>
               ))}
             </ul>
 
-            <p className="mt-8 max-w-2xl text-sm text-slate">
-              Pan by dragging empty canvas or scrolling; zoom with ⌘-scroll or a
-              pinch. Resting the pointer on a terminal or a browser for half a
-              second hands it the wheel, so a scrollback stays reachable and a
-              page can be scrolled — the zoom stays the canvas&rsquo;s. The rest
-              is in{" "}
+            <p className="mt-8 max-w-2xl text-sm text-dim">
+              The rest is in{" "}
               <a
                 href={site.docs}
-                className="rounded-sm text-mint underline decoration-mint/40 underline-offset-4 transition-colors hover:decoration-mint focus-visible:ring-2 focus-visible:ring-mint focus-visible:outline-none"
+                className="rounded-sm text-clay underline decoration-clay/40 underline-offset-4 transition-colors hover:decoration-clay focus-visible:ring-2 focus-visible:ring-clay focus-visible:outline-none"
               >
                 the docs
               </a>

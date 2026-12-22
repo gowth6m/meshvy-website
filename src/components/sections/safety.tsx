@@ -4,28 +4,28 @@ import Reveal from "@/components/elements/reveal"
 import SectionHeading from "@/components/elements/section-heading"
 import { cn } from "@/lib/utils"
 
-const nevers = ["push", "merge", "rebase", "rewrite history", "commit for you"]
+const nevers = ["push", "merge", "rebase", "rewrite history"]
 
 const guarantees = [
   {
-    title: "Two write commands, both of which you ask for",
+    title: "Every thread gets its own worktree",
     detail:
-      "The only git that writes is worktree add and worktree remove. Everything else Meshvy does to a repository is reading.",
+      "A thread works in a git worktree of the project's folders on its own meshvy/… branch. Two threads never share a checkout, and neither touches yours.",
   },
   {
-    title: "Inspection never contends with an agent",
+    title: "The coordinator does not change files",
     detail:
-      "Reads run with GIT_OPTIONAL_LOCKS=0, so looking at a tree cannot block the agent working in it — or be blocked by it.",
+      "It can look, to answer a question, but anything that edits goes to a thread, where you can see it, stop it, and review it.",
   },
   {
-    title: "Closing a workspace keeps its checkouts",
+    title: "Your keys stay in your keychain",
     detail:
-      "Archiving takes it off the board and leaves every worktree registered and every branch where it is. Deleting is a separate choice.",
+      "API keys are saved in the macOS login keychain and sent only to the provider they belong to. Signed-in CLIs keep their own credentials.",
   },
   {
     title: "The uninstaller refuses to lose work",
     detail:
-      "It hands each worktree back with git worktree remove and prunes the origin — but leaves alone any checkout holding uncommitted or unpushed work, and tells you which and why.",
+      "It hands each worktree back with git worktree remove and prunes the origin, but leaves alone any checkout holding uncommitted or unpushed work, and tells you which and why.",
   },
 ]
 
@@ -37,8 +37,8 @@ export default function Safety() {
           <Reveal>
             <SectionHeading
               eyebrow="what meshvy does not do"
-              title="It never pushes, merges, or rewrites history."
-              lede="Your repositories are the one thing here that is genuinely irreplaceable. Meshvy treats them as read-only except where you have explicitly said otherwise."
+              title="Meshvy itself never pushes, merges, or rewrites history."
+              lede="Your repositories are the one thing here that is genuinely irreplaceable. Meshvy only cuts worktrees for threads; what a thread does in its own worktree is up to its model and the instructions you give it."
             />
 
             <ul className="mt-9 flex flex-wrap gap-2">
@@ -46,9 +46,9 @@ export default function Safety() {
                 <li
                   key={never}
                   className={cn(
-                    "chip gap-2 text-slate",
+                    "chip gap-2 text-dim",
                     // A hairline through the word: the action is cut, not merely absent.
-                    "relative before:absolute before:inset-x-2 before:top-1/2 before:h-px before:bg-slate/60"
+                    "relative before:absolute before:inset-x-2 before:top-1/2 before:h-px before:bg-dim/60"
                   )}
                 >
                   {never}
@@ -61,12 +61,12 @@ export default function Safety() {
             <ul className="divide-y divide-hair overflow-hidden rounded-xl border border-hair">
               {guarantees.map((guarantee) => (
                 <li key={guarantee.title} className="flex gap-4 bg-panel p-6">
-                  <CheckIcon className="mt-0.5 size-4 shrink-0 text-mint" />
+                  <CheckIcon className="mt-0.5 size-4 shrink-0 text-clay" />
                   <div>
-                    <p className="font-display text-[0.9375rem] font-semibold tracking-[-0.015em] text-paper">
+                    <p className="font-display text-[0.9375rem] font-semibold tracking-[-0.015em] text-ink">
                       {guarantee.title}
                     </p>
-                    <p className="mt-1.5 text-sm text-slate">
+                    <p className="mt-1.5 text-sm text-dim">
                       {guarantee.detail}
                     </p>
                   </div>

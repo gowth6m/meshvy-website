@@ -38,7 +38,7 @@ export default function Navbar() {
           <a
             href="#main-content"
             aria-label={`${site.name} home`}
-            className="inline-flex rounded-full focus-visible:ring-2 focus-visible:ring-mint focus-visible:outline-none"
+            className="inline-flex rounded-full focus-visible:ring-2 focus-visible:ring-clay focus-visible:outline-none"
           >
             <Wordmark />
           </a>
@@ -46,16 +46,16 @@ export default function Navbar() {
 
         {/* The row is wider than it was, so the links take the slack rather
             than sitting between two equal flex-1 halves that squeeze them. */}
-        <ul className="hidden flex-1 items-center justify-center gap-6 text-sm text-slate lg:flex">
+        <ul className="hidden flex-1 items-center justify-center gap-6 text-sm text-dim lg:flex">
           {links.map((link) => (
             <li key={link.href}>
               <NavLink
                 link={link}
-                className="inline-flex items-center gap-1 rounded-sm whitespace-nowrap transition-colors duration-200 hover:text-paper focus-visible:ring-2 focus-visible:ring-mint focus-visible:outline-none"
+                className="inline-flex items-center gap-1 rounded-sm whitespace-nowrap transition-colors duration-200 hover:text-ink focus-visible:ring-2 focus-visible:ring-clay focus-visible:outline-none"
               >
                 {link.label}
                 {link.external && (
-                  <ArrowUpRightIcon className="size-3 text-slate/60" />
+                  <ArrowUpRightIcon className="size-3 text-dim/60" />
                 )}
               </NavLink>
             </li>
@@ -109,7 +109,7 @@ export default function Navbar() {
                         >
                           {link.label}
                           {"external" in link && link.external && (
-                            <ArrowUpRightIcon className="size-4 text-slate" />
+                            <ArrowUpRightIcon className="size-4 text-dim" />
                           )}
                         </NavLink>
                       </SheetClose>

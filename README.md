@@ -31,14 +31,14 @@ Then open [http://localhost:3000](http://localhost:3000).
 - `src/lib/site.ts` holds every brand fact the page renders — the install
   command, the repo and release URLs, the platform line. Change the one-liner
   there and both places it appears follow.
-- `src/app/globals.css` holds the design tokens. The palette is the brand
-  mark's own, which is Night Owl's: `--color-void` `#011627` is the canvas,
-  `--color-paper` `#D6DEEB` is type, and `--color-mint` `#64FFDA` is the node
-  in the middle of the M — the primary, used for anything live, clean or
-  actionable. `--color-panel` and `--color-raised` are steps along the same
-  navy. The one other accent is `--color-sand`, for a string: a branch name,
-  a path you would type. A screenshot dropped on the page sits on the colours
-  it was taken on.
+- `src/app/globals.css` holds the design tokens. The palette is the app's own
+  (`Packages/DesignSystem/.../Theme.swift` in the app repo): warm charcoal in
+  dark (`--color-ground` `#262624`), paper and ink in light (`#FAF9F5`,
+  `#1F1E1D`), and Claude's clay (`--color-clay` `#D97757`, `#C6613F` on light)
+  as the one accent. The site follows the system appearance: the dark values
+  sit in `@theme`, and the light ones override the same variables under
+  `prefers-color-scheme: light`. The one other accent is `--color-amber`, for
+  a string: a model id, a path you would type.
 - Sections live in `src/components/sections/`, one file each, composed in
   `src/app/page.tsx`.
 
@@ -46,20 +46,18 @@ Then open [http://localhost:3000](http://localhost:3000).
 
 The structural idea is that the page is the app's canvas. `.canvas` paints the
 dot field, `.node` is the card chrome (hairline, panel fill, title bar), and
-`.bloom` is the mint glow under a board. `WorkspaceDiagram` draws a real
-workspace node, with a chip for each repository it holds — the app gives a
-repository no node of its own, so neither does the page.
+`.bloom` is the clay glow under a screenshot.
 
 ### Images
 
-`public/shots/` holds screenshots taken from the app with its own snapshot
-harness:
+`public/shots/` holds real captures of the app, each as a `-light` and a
+`-dark` PNG; `ThemedShot` shows the one that matches the page. The app can draw
+its own with `Meshvy --snapshot out.png [--thread ID]`. Replace a file in place
+and the page picks it up.
 
-```sh
-Meshvy --snapshot out.png [--palette] [--orchestrator "task"]
-```
-
-Replace a file in place and the page picks it up. `public/brand/` holds the mark and app icon as supplied — `mark.svg` for light
+`public/art/` holds the artwork (the threads behind the hero, the stones in
+*Any model*, the glow behind *Install*), generated with Higgsfield. It is
+decoration only, never a stand-in for the product. `public/brand/` holds the mark and app icon as supplied — `mark.svg` for light
 grounds, `mark-on-dark.svg` for dark, `mark-mono.svg` for one ink, plus the two
 app icons. Nothing on the page loads them: the mark is drawn inline by
 `src/components/brand/mark.tsx` so it can take `currentColor` and pulse its

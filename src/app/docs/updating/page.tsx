@@ -37,11 +37,10 @@ export default function Page() {
         <a href={site.releases} target="_blank" rel="noreferrer">
           GitHub Releases
         </a>{" "}
-        on launch. When a newer version exists a pill appears in the toolbar; it
-        shows the release notes and <strong>Install and restart</strong>, which
-        downloads the zip, checks it against the published SHA-256, validates
-        the bundle and swaps itself. Also{" "}
-        <strong>Meshvy → Check for Updates…</strong>
+        on launch. When a newer version exists a sheet shows the release notes
+        and <strong>Install and Restart</strong>, which downloads the zip,
+        checks it against the published SHA-256, validates the bundle and swaps
+        itself. Also <strong>Meshvy → Check for Updates…</strong>
       </p>
       <p>
         The repository is public, so neither the listing nor the download needs
@@ -63,20 +62,21 @@ export default function Page() {
       </p>
 
       <CodeNode className="mt-6">
-        <span className="text-slate">
+        <span className="text-dim">
           /Applications/Meshvy.app/Contents/Resources/uninstall.sh{" "}
         </span>
-        <span className="text-mint">--dry-run</span>
-        <span className="text-slate"> # look first</span>
+        <span className="text-clay">--dry-run</span>
+        <span className="text-dim"> # look first</span>
         {"\n"}
-        <span className="text-slate">
+        <span className="text-dim">
           /Applications/Meshvy.app/Contents/Resources/uninstall.sh
         </span>
       </CodeNode>
 
       <p>
         It removes the app, <code>~/Library/Application Support/Meshvy</code>,
-        the keychain entry, and the workspaces under <code>~/.meshvy</code>.
+        the keychain entries, and the thread worktrees under{" "}
+        <code>~/.meshvy</code>.
       </p>
 
       <div className="mt-6 overflow-hidden rounded-xl border border-hair bg-panel">
@@ -90,10 +90,10 @@ export default function Page() {
           <TableBody>
             {flags.map((flag) => (
               <TableRow key={flag.flag}>
-                <TableCell className="font-mono text-[0.8125rem] text-mint">
+                <TableCell className="font-mono text-[0.8125rem] text-clay">
                   {flag.flag}
                 </TableCell>
-                <TableCell className="text-slate">{flag.detail}</TableCell>
+                <TableCell className="text-dim">{flag.detail}</TableCell>
               </TableRow>
             ))}
           </TableBody>
