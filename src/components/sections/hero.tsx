@@ -146,10 +146,10 @@ export default function Hero() {
         <div className="bloom mx-auto max-w-6xl">
           <figure className="node overflow-hidden p-1.5 md:p-2">
             <ThemedShot
-              name="queue"
-              alt="A OpenConvoy project: the coordinator's chat on the left, having started three threads on Claude Sonnet, Gemini and GPT, and on the right a GPT thread working through its checklist with a message queued for its next turn."
+              name="oc-queue"
+              alt="An OpenConvoy project: the coordinator's chat on the left, having started three threads on Claude Sonnet, Gemini and GPT, and on the right a GPT thread working through its checklist with a message queued for its next turn."
               width={2880}
-              height={1368}
+              height={1354}
               priority
               sizes="(min-width: 1024px) 72rem, 100vw"
               className="rounded-md md:rounded-sm"

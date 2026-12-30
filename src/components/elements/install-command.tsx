@@ -62,7 +62,7 @@ export default function InstallCommand({ className }: { className?: string }) {
           that it wraps rather than running under the copy button. */}
       <code
         ref={command}
-        className="min-w-0 flex-1 py-2 font-mono text-xs leading-5 break-words whitespace-pre-wrap text-ink/90 lg:overflow-x-auto lg:py-0 lg:text-[0.78125rem] lg:whitespace-nowrap"
+        className="min-w-0 flex-1 py-2 font-mono text-xs leading-5 break-words whitespace-pre-wrap text-ink/90 lg:py-0 lg:text-[0.78125rem] lg:whitespace-nowrap"
       >
         {site.install}
       </code>
