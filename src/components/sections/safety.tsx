@@ -34,14 +34,15 @@ export default function Safety() {
       <div className="container">
         <div className="grid gap-14 lg:grid-cols-2 lg:gap-20">
           <Reveal>
-            <h2 className="max-w-[8em]">
+            <h2 className="max-w-[9em] text-[clamp(2.4rem,3.6vw+0.75rem,4.75rem)]">
               Threads ship real work. Nothing lands behind your back.
             </h2>
             <p className="lede mt-8 max-w-xl">
-              A thread can <strong>commit, push its branch and open a pull
-              request</strong> with your own git and GitHub sign-in, when you or
-              the project&rsquo;s instructions ask. Every push happens in a
-              thread you can watch, stop and review.
+              A thread can{" "}
+              <strong>commit, push its branch and open a pull request</strong>{" "}
+              with your own git and GitHub sign-in, when you or the
+              project&rsquo;s instructions ask. Every push happens in a thread
+              you can watch, stop and review.
             </p>
 
             <ul className="mt-9 flex flex-wrap gap-2">

@@ -20,23 +20,23 @@ const WORD_STAGGER = 45
 // Positions are percentages of the stage, so they hold their places as it
 // scales; the stage is hidden below lg, where the window sits flat instead.
 const tiles = [
-  { name: "claude", left: "6%", top: "2%", size: "size-24", rotate: -10 },
-  { name: "openai", left: "30%", top: "14%", size: "size-20", rotate: 8 },
-  { name: "gemini", left: "-4%", top: "62%", size: "size-16", rotate: -6 },
-  { name: "grok", left: "82%", top: "-2%", size: "size-16", rotate: 12 },
-  { name: "openrouter", left: "86%", top: "74%", size: "size-20", rotate: -8 },
+  { name: "claude", left: "14%", top: "0%", size: "size-24", rotate: -10 },
+  { name: "openai", left: "40%", top: "4%", size: "size-20", rotate: 8 },
+  { name: "gemini", left: "0%", top: "70%", size: "size-20", rotate: -6 },
+  { name: "grok", left: "60%", top: "-2%", size: "size-16", rotate: 12 },
+  { name: "openrouter", left: "48%", top: "84%", size: "size-20", rotate: -8 },
 ] as const
 
 export default function Hero() {
   return (
     // Clipped on x only: the window runs off the right edge on purpose, and
     // `overflow-hidden` would clip its shadow off the bottom too.
-    <section className="relative overflow-x-clip pt-16 pb-24 md:pt-24 md:pb-32">
+    <section className="relative overflow-x-clip pt-16 pb-12 md:pt-24 md:pb-16">
       <div className="container grid items-center gap-16 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-8">
         <div className="relative z-10">
           {/* The measure is in em, so the claim keeps its three lines as
               the type grows rather than reflowing on a wide window. */}
-          <h1 className="enter-words max-w-[7.5em]">
+          <h1 className="enter-words max-w-[8.5em] text-[clamp(3rem,4.2vw+1rem,6rem)]">
             {HEADLINE.split(" ").map((word, index) => (
               /* The space is a text node between the words and never inside
                  one: two adjacent inline-blocks offer the line-breaker no
@@ -108,7 +108,10 @@ export default function Hero() {
             </figure>
           </div>
 
-          <div aria-hidden className="pointer-events-none absolute inset-0 hidden lg:block">
+          <div
+            aria-hidden
+            className="pointer-events-none absolute inset-0 z-10 hidden lg:block"
+          >
             {tiles.map((tile, index) => (
               <LabTile
                 key={tile.name}
@@ -127,7 +130,10 @@ export default function Hero() {
       </div>
 
       {/* The labs again for a narrow screen, as a row under the window. */}
-      <ul aria-label="Works with" className="container mt-10 flex flex-wrap gap-3 lg:hidden">
+      <ul
+        aria-label="Works with"
+        className="container mt-10 flex flex-wrap gap-3 lg:hidden"
+      >
         {tiles.map((tile) => (
           <li key={tile.name}>
             <span className="inline-flex size-11 items-center justify-center rounded-[28%] border border-hair bg-panel text-ink">
@@ -142,7 +148,12 @@ export default function Hero() {
 
 function AppleGlyph({ className }: { className?: string }) {
   return (
-    <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" className={className}>
+    <svg
+      viewBox="0 0 24 24"
+      aria-hidden="true"
+      fill="currentColor"
+      className={className}
+    >
       <path d="M16.37 12.74c-.02-2.28 1.86-3.38 1.95-3.43a4.2 4.2 0 0 0-3.3-1.79c-1.4-.14-2.74.83-3.45.83-.72 0-1.81-.81-2.98-.79a4.42 4.42 0 0 0-3.73 2.27c-1.6 2.77-.41 6.86 1.14 9.1.76 1.1 1.66 2.33 2.84 2.29 1.14-.05 1.57-.74 2.95-.74 1.37 0 1.76.74 2.97.71 1.23-.02 2-1.11 2.75-2.22a9.7 9.7 0 0 0 1.25-2.56 3.97 3.97 0 0 1-2.39-3.67ZM14.1 6.04A3.95 3.95 0 0 0 15.03 3a4.03 4.03 0 0 0-2.6 1.35 3.78 3.78 0 0 0-.96 2.92 3.33 3.33 0 0 0 2.63-1.23Z" />
     </svg>
   )

@@ -31,25 +31,37 @@ export default function Install() {
       <div className="container">
         <Reveal>
           <h2 className="max-w-[9em]">
-            Make a project. <span className="text-dim/55">Ask for something.</span>
+            Make a project.{" "}
+            <span className="text-dim/55">Ask for something.</span>
           </h2>
           <p className="lede mt-8 max-w-xl">
             One command downloads the latest release, checks it against the
             published SHA-256 and installs it to{" "}
-            <span className="font-mono text-base text-amber">/Applications</span>.{" "}
-            <strong>Run it again to update.</strong>
+            <span className="font-mono text-base text-amber">
+              /Applications
+            </span>
+            . <strong>Run it again to update.</strong>
           </p>
 
           <div className="mt-10 grid max-w-3xl gap-3">
             <InstallCommand />
             <div className="flex flex-col gap-3 sm:flex-row">
-              <Button asChild size="lg" className="h-12 rounded-xl px-6 text-base">
+              <Button
+                asChild
+                size="lg"
+                className="h-12 rounded-xl px-6 text-base"
+              >
                 <a href={site.download}>
                   Download the DMG
                   <ArrowDownIcon data-icon="inline-end" />
                 </a>
               </Button>
-              <Button asChild size="lg" variant="outline" className="h-12 rounded-xl px-6">
+              <Button
+                asChild
+                size="lg"
+                variant="outline"
+                className="h-12 rounded-xl px-6"
+              >
                 <a href={site.repo} {...externalLink("Read the source")}>
                   Read the source
                   <ArrowUpRightIcon data-icon="inline-end" />
@@ -76,9 +88,7 @@ export default function Install() {
           <dl className="mt-14 grid gap-8 sm:grid-cols-3">
             {needs.map((need) => (
               <div key={need.term} className="border-t border-hair pt-4">
-                <dt className="font-mono text-xs text-ink">
-                  {need.term}
-                </dt>
+                <dt className="font-mono text-xs text-ink">{need.term}</dt>
                 <dd className="mt-2 text-sm text-dim">
                   {need.detail}
                   {need.link && (

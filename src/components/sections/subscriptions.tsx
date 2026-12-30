@@ -1,4 +1,4 @@
-import { LabTile, type LabName } from "@/components/brand/lab-icon"
+import { type LabName, LabTile } from "@/components/brand/lab-icon"
 import Reveal from "@/components/elements/reveal"
 
 // The ways in, with what each one needs. The vertical offsets stagger the
@@ -10,12 +10,42 @@ const ways: {
   offset: string
   rotate: number
 }[] = [
-  { lab: "claude", name: "Claude Code", how: "claude", offset: "lg:mt-0", rotate: -6 },
+  {
+    lab: "claude",
+    name: "Claude Code",
+    how: "claude",
+    offset: "lg:mt-0",
+    rotate: -6,
+  },
   { lab: "codex", name: "Codex", how: "codex", offset: "lg:mt-16", rotate: 4 },
-  { lab: "antigravity", name: "Antigravity", how: "agy", offset: "lg:mt-4", rotate: -3 },
-  { lab: "grok", name: "Grok Build", how: "grok", offset: "lg:mt-20", rotate: 7 },
-  { lab: "openrouter", name: "OpenRouter", how: "an API key", offset: "lg:mt-8", rotate: -5 },
-  { lab: "ollama", name: "Local models", how: "a local server", offset: "lg:mt-24", rotate: 5 },
+  {
+    lab: "antigravity",
+    name: "Antigravity",
+    how: "agy",
+    offset: "lg:mt-4",
+    rotate: -3,
+  },
+  {
+    lab: "grok",
+    name: "Grok Build",
+    how: "grok",
+    offset: "lg:mt-20",
+    rotate: 7,
+  },
+  {
+    lab: "openrouter",
+    name: "OpenRouter",
+    how: "an API key",
+    offset: "lg:mt-8",
+    rotate: -5,
+  },
+  {
+    lab: "ollama",
+    name: "Local models",
+    how: "a local server",
+    offset: "lg:mt-24",
+    rotate: 5,
+  },
 ]
 
 export default function Subscriptions() {
@@ -57,8 +87,8 @@ export default function Subscriptions() {
             OpenConvoy never handles a sign-in itself. Anthropic, Google and xAI
             don&rsquo;t let other apps offer theirs, so the button opens the
             CLI&rsquo;s own sign-in, which finishes on the lab&rsquo;s page. API
-            keys go to your login keychain and only to the provider they
-            belong to.
+            keys go to your login keychain and only to the provider they belong
+            to.
           </p>
         </Reveal>
       </div>

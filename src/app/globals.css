@@ -323,7 +323,7 @@
 
 @layer utilities {
   .section-padding {
-    @apply py-24 md:py-32 lg:py-40;
+    @apply py-20 md:py-28 lg:py-32;
   }
 
   /* A statement set at reading size but display weight: the lede under a

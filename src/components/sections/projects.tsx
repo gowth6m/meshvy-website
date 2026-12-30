@@ -97,9 +97,8 @@ export default function Projects() {
           <div className="node mx-auto max-w-3xl p-5 md:p-7">
             <p className="font-display text-2xl leading-[1.35] font-medium tracking-[-0.03em] text-ink md:text-[2.125rem]">
               Add Apple Pay to checkout, and have{" "}
-              <Chip lab="gemini">Gemini</Chip> audit the flow for
-              accessibility while <Chip lab="openai">GPT</Chip> speeds up the
-              cart.
+              <Chip lab="gemini">Gemini</Chip> audit the flow for accessibility
+              while <Chip lab="openai">GPT</Chip> speeds up the cart.
             </p>
             <div className="mt-8 flex items-center gap-3 text-dim">
               <PlusIcon className="size-5" />

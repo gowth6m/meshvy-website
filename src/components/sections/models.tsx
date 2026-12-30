@@ -53,7 +53,9 @@ export default function Models() {
     <section id="models" className="section-padding">
       <div className="container">
         <Reveal>
-          <h2 className="max-w-[10em]">Each thread on the model that suits it.</h2>
+          <h2 className="max-w-[10em]">
+            Each thread on the model that suits it.
+          </h2>
           <p className="lede mt-8 max-w-2xl">
             Pick the coordinator&rsquo;s model and the default for threads.{" "}
             <strong>Name another in a message</strong> (&ldquo;use GPT for
@@ -95,10 +97,10 @@ export default function Models() {
               Every model you can reach, in one searchable list.
             </p>
             <p className="mt-6 text-[0.9375rem] text-dim">
-              The picker merges each provider&rsquo;s own model list:
-              OpenRouter alone offers several hundred that can use tools, and it
-              needs no key to look. Models that cannot call tools are left out,
-              because they could neither start a thread nor edit a file.
+              The picker merges each provider&rsquo;s own model list: OpenRouter
+              alone offers several hundred that can use tools, and it needs no
+              key to look. Models that cannot call tools are left out, because
+              they could neither start a thread nor edit a file.
             </p>
 
             <div className="mt-10 border-t border-hair pt-8">

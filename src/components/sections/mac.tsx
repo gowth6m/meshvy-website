@@ -76,7 +76,9 @@ function Statement() {
       every thread in its own worktree
       <span className={dim}>, and never pushes anything </span>
       you can&rsquo;t watch, stop and review
-      <span className={dim}>. Swift all the way down, signed, notarised, and </span>
+      <span className={dim}>
+        . Swift all the way down, signed, notarised, and{" "}
+      </span>
       yours to read
       <Mark className="ms-[0.2em] inline-block h-[0.7em] w-[1.05em] align-baseline" />
     </p>
