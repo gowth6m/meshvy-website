@@ -8,16 +8,16 @@ export const site = {
   authorUrl: "https://gowtham.io",
   platform: "macOS 14+",
   owner: "gowth6m",
-  repoName: "meshvy",
-  repo: "https://github.com/gowth6m/meshvy",
-  releases: "https://github.com/gowth6m/meshvy/releases",
+  repoName: "openconvoy",
+  repo: "https://github.com/gowth6m/openconvoy",
+  releases: "https://github.com/gowth6m/openconvoy/releases",
   // The docs are a section of this site; the changelog is still the
   // repository's own, because a second place to write it is a second place to
   // forget. readme is for the few links that genuinely mean "the source".
   docs: "/docs",
-  readme: "https://github.com/gowth6m/meshvy#readme",
-  changelog: "https://github.com/gowth6m/meshvy/blob/main/CHANGELOG.md",
-  licence: "https://github.com/gowth6m/meshvy/blob/main/LICENSE",
+  readme: "https://github.com/gowth6m/openconvoy#readme",
+  changelog: "https://github.com/gowth6m/openconvoy/blob/main/CHANGELOG.md",
+  licence: "https://github.com/gowth6m/openconvoy/blob/main/LICENSE",
   claudeCode: "https://claude.com/claude-code",
   openRouter: "https://openrouter.ai/models",
   /**
@@ -27,7 +27,7 @@ export const site = {
   download: "/download",
   // The repository is public, so this needs no gh CLI and no sign-in.
   install:
-    "curl -fsSL https://raw.githubusercontent.com/gowth6m/meshvy/main/Scripts/install.sh | bash",
+    "curl -fsSL https://raw.githubusercontent.com/gowth6m/openconvoy/main/Scripts/install.sh | bash",
 } as const
 
 // Canonical links, the sitemap and share cards build on this. Vercel fills in

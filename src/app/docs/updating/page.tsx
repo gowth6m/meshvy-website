@@ -49,14 +49,17 @@ export default function Page() {
 
       <h2 id="meshvy">Coming from Meshvy</h2>
       <p>
-        OpenConvoy was called Meshvy before 1.8. Updating from Meshvy is the
-        same as any other update: your projects, settings, saved keys and
-        sign-ins carry over. The first time it opens, the app renames itself
-        from <code>Meshvy.app</code> to <code>OpenConvoy.app</code>, and its
-        folders move from <code>Meshvy</code> to <code>OpenConvoy</code> (and{" "}
-        <code>~/.meshvy</code> to <code>~/.openconvoy</code>) with a link left at
-        each old path. A <code>meshvy.json</code> keeps working until you
-        rename it <code>openconvoy.json</code>.
+        OpenConvoy was called Meshvy up to 1.7. Meshvy can&rsquo;t update
+        itself to OpenConvoy: install OpenConvoy fresh and delete{" "}
+        <code>Meshvy.app</code>. To keep your projects, move{" "}
+        <code>~/Library/Application Support/Meshvy</code> to{" "}
+        <code>OpenConvoy</code> before its first launch, and rename a
+        project&rsquo;s <code>meshvy.json</code> to <code>openconvoy.json</code>.
+        The{" "}
+        <a href={`${site.repo}#coming-from-meshvy`} target="_blank" rel="noreferrer">
+          README
+        </a>{" "}
+        has the exact commands.
       </p>
 
       <h2 id="rollback">If the swap fails</h2>

@@ -1,6 +1,6 @@
 # OpenConvoy website
 
-The landing site for [OpenConvoy](https://github.com/gowth6m/meshvy) — a native
+The landing site for [OpenConvoy](https://github.com/gowth6m/openconvoy) — a native
 macOS app for running coding agents across several repositories at once, on an
 infinite canvas.
 
