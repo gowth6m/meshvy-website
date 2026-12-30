@@ -21,7 +21,7 @@ const flags = [
   { flag: "--dry-run", detail: "print the plan, change nothing" },
   {
     flag: "--keep-worktrees",
-    detail: "remove the app but leave ~/.meshvy alone",
+    detail: "remove the app but leave ~/.openconvoy alone",
   },
   { flag: "--force", detail: "also remove checkouts with unsaved work" },
   { flag: "--yes", detail: "skip the confirmation" },
@@ -33,50 +33,65 @@ export default function Page() {
   return (
     <DocPage href={HREF}>
       <p>
-        Meshvy checks{" "}
+        OpenConvoy checks{" "}
         <a href={site.releases} target="_blank" rel="noreferrer">
           GitHub Releases
         </a>{" "}
         on launch. When a newer version exists a sheet shows the release notes
         and <strong>Install and Restart</strong>, which downloads the zip,
         checks it against the published SHA-256, validates the bundle and swaps
-        itself. Also <strong>Meshvy → Check for Updates…</strong>
+        itself. Also <strong>OpenConvoy → Check for Updates…</strong>
       </p>
       <p>
         The repository is public, so neither the listing nor the download needs
         a token. Development builds never offer updates.
       </p>
 
+      <h2 id="meshvy">Coming from Meshvy</h2>
+      <p>
+        OpenConvoy was called Meshvy up to 1.7. Meshvy can&rsquo;t update
+        itself to OpenConvoy: install OpenConvoy fresh and delete{" "}
+        <code>Meshvy.app</code>. To keep your projects, move{" "}
+        <code>~/Library/Application Support/Meshvy</code> to{" "}
+        <code>OpenConvoy</code> before its first launch, and rename a
+        project&rsquo;s <code>meshvy.json</code> to <code>openconvoy.json</code>.
+        The{" "}
+        <a href={`${site.repo}#coming-from-meshvy`} target="_blank" rel="noreferrer">
+          README
+        </a>{" "}
+        has the exact commands.
+      </p>
+
       <h2 id="rollback">If the swap fails</h2>
       <p>
         A running bundle cannot replace itself, so a detached helper waits for
-        Meshvy to quit, swaps the two, clears the quarantine flag and
+        OpenConvoy to quit, swaps the two, clears the quarantine flag and
         relaunches. If that fails it puts the old bundle back — a failed update
         never leaves you with nothing installed.
       </p>
 
       <h2 id="uninstalling">Uninstalling</h2>
       <p>
-        <strong>Meshvy → Uninstall Meshvy…</strong>, or run the script that
+        <strong>OpenConvoy → Uninstall OpenConvoy…</strong>, or run the script that
         ships inside the app:
       </p>
 
       <CodeNode className="mt-6">
         <span className="text-dim">
-          /Applications/Meshvy.app/Contents/Resources/uninstall.sh{" "}
+          /Applications/OpenConvoy.app/Contents/Resources/uninstall.sh{" "}
         </span>
         <span className="text-clay">--dry-run</span>
         <span className="text-dim"> # look first</span>
         {"\n"}
         <span className="text-dim">
-          /Applications/Meshvy.app/Contents/Resources/uninstall.sh
+          /Applications/OpenConvoy.app/Contents/Resources/uninstall.sh
         </span>
       </CodeNode>
 
       <p>
-        It removes the app, <code>~/Library/Application Support/Meshvy</code>,
+        It removes the app, <code>~/Library/Application Support/OpenConvoy</code>,
         the keychain entries, and the thread worktrees under{" "}
-        <code>~/.meshvy</code>.
+        <code>~/.openconvoy</code>.
       </p>
 
       <div className="mt-6 overflow-hidden rounded-xl border border-hair bg-panel">

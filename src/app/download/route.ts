@@ -4,7 +4,7 @@ import { site } from "@/lib/site"
 
 const LATEST = `https://api.github.com/repos/${site.owner}/${site.repoName}/releases/latest`
 
-// The DMG carries its version in its filename — Meshvy-0.10.3.dmg — so there is
+// The DMG carries its version in its filename — OpenConvoy-0.10.3.dmg — so there is
 // no fixed URL to link at. This asks GitHub which release is current and hands
 // the browser straight to that asset, cached for an hour so a burst of visitors
 // costs one API call rather than one each.

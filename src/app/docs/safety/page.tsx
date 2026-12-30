@@ -14,7 +14,7 @@ const guarantees = [
   {
     title: "One write command, for each thread",
     detail:
-      "The only git Meshvy itself runs that writes is worktree add, once per thread, on a new meshvy/… branch. Your own checkout is never switched or changed.",
+      "The only git OpenConvoy itself runs that writes is worktree add, once per thread, on a new openconvoy/… branch. Your own checkout is never switched or changed.",
   },
   {
     title: "Threads never share a checkout",
@@ -40,13 +40,13 @@ export default function Page() {
     <DocPage href={HREF}>
       <p>
         Your repositories are the one thing here that is genuinely
-        irreplaceable. Meshvy itself only ever adds a worktree for a thread.
+        irreplaceable. OpenConvoy itself only ever adds a worktree for a thread.
         Threads do the rest: a thread can commit, push its branch and open a
         pull request through its own commands, with your git and GitHub sign-in,
         when you or the project&rsquo;s instructions ask it to.
       </p>
 
-      <h2 id="never">What Meshvy never does on its own</h2>
+      <h2 id="never">What OpenConvoy never does on its own</h2>
       <p>
         None of these happen unless a thread you can see does them, in its own
         worktree and on its own branch:
@@ -85,7 +85,7 @@ export default function Page() {
 
       <h2 id="agents">What an agent can still do</h2>
       <p>
-        The agents Meshvy runs edit files, run commands, and commit or push if
+        The agents OpenConvoy runs edit files, run commands, and commit or push if
         their instructions or your message ask them to. Each project has one
         setting that governs how freely: <strong>allow commands</strong>, on by
         default.
@@ -112,7 +112,7 @@ export default function Page() {
 
       <h2 id="licence">Licence</h2>
       <p>
-        Source-available, not open source. You may run Meshvy and fork or modify
+        Source-available, not open source. You may run OpenConvoy and fork or modify
         it for your own use, including at work — you may not redistribute it or
         a derivative, or offer it to others as a service. The full terms are in
         the{" "}

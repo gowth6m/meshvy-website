@@ -3,7 +3,7 @@
 @import "shadcn/tailwind.css";
 
 /*
-  Meshvy's palette is the app's own (DesignSystem/Theme.swift): warm off-white
+  OpenConvoy's palette is the app's own (DesignSystem/Theme.swift): warm off-white
   paper and near-black ink in light, a warm charcoal in dark, and Claude's clay
   as the one accent in both. The site follows the system appearance, the way
   the app does on "Match System", so a screenshot of the app in either theme

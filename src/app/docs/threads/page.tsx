@@ -20,23 +20,23 @@ export default function Page() {
       <h2 id="worktree">Its own worktree</h2>
       <p>
         Each thread gets a git worktree of the project&rsquo;s folders on a new{" "}
-        <code>meshvy/…</code> branch, cut from what each repository has checked
+        <code>openconvoy/…</code> branch, cut from what each repository has checked
         out. Two threads never share a checkout, and neither touches yours. The
         branch is named after the thread&rsquo;s title, so it reads well in a
         pull request.
       </p>
       <CodeNode title="on disk" className="mt-6">
-        <span className="text-ink">~/.meshvy/projects/p-4k2…/threads/</span>
+        <span className="text-ink">~/.openconvoy/projects/p-4k2…/threads/</span>
         {"\n  "}
         <span className="text-clay">t-ab12x9q/</span>
         {"\n    "}
         <span className="text-clay">shop-web/</span>
         <span className="text-dim"> → on </span>
-        <span className="text-amber">meshvy/add-apple-pay-ab12</span>
+        <span className="text-amber">openconvoy/add-apple-pay-ab12</span>
         {"\n    "}
         <span className="text-clay">shop-api/</span>
         <span className="text-dim"> → on </span>
-        <span className="text-amber">meshvy/add-apple-pay-ab12</span>
+        <span className="text-amber">openconvoy/add-apple-pay-ab12</span>
       </CodeNode>
       <p>
         With one repository, the thread works straight in its worktree; with

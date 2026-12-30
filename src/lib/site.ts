@@ -1,5 +1,5 @@
 export const site = {
-  name: "Meshvy",
+  name: "OpenConvoy",
   tagline: "One workspace for every AI model",
   description:
     "A multi-model workspace for your Mac: you talk to a coordinator, it starts a thread for each piece of work, and each one runs on the model that suits it. Claude Code, Codex, Antigravity and Grok Build through your own subscriptions, or Anthropic, OpenAI, Gemini, xAI, OpenRouter and local models through an API key.",
@@ -8,16 +8,16 @@ export const site = {
   authorUrl: "https://gowtham.io",
   platform: "macOS 14+",
   owner: "gowth6m",
-  repoName: "meshvy",
-  repo: "https://github.com/gowth6m/meshvy",
-  releases: "https://github.com/gowth6m/meshvy/releases",
+  repoName: "openconvoy",
+  repo: "https://github.com/gowth6m/openconvoy",
+  releases: "https://github.com/gowth6m/openconvoy/releases",
   // The docs are a section of this site; the changelog is still the
   // repository's own, because a second place to write it is a second place to
   // forget. readme is for the few links that genuinely mean "the source".
   docs: "/docs",
-  readme: "https://github.com/gowth6m/meshvy#readme",
-  changelog: "https://github.com/gowth6m/meshvy/blob/main/CHANGELOG.md",
-  licence: "https://github.com/gowth6m/meshvy/blob/main/LICENSE",
+  readme: "https://github.com/gowth6m/openconvoy#readme",
+  changelog: "https://github.com/gowth6m/openconvoy/blob/main/CHANGELOG.md",
+  licence: "https://github.com/gowth6m/openconvoy/blob/main/LICENSE",
   claudeCode: "https://claude.com/claude-code",
   openRouter: "https://openrouter.ai/models",
   /**
@@ -27,7 +27,7 @@ export const site = {
   download: "/download",
   // The repository is public, so this needs no gh CLI and no sign-in.
   install:
-    "curl -fsSL https://raw.githubusercontent.com/gowth6m/meshvy/main/Scripts/install.sh | bash",
+    "curl -fsSL https://raw.githubusercontent.com/gowth6m/openconvoy/main/Scripts/install.sh | bash",
 } as const
 
 // Canonical links, the sitemap and share cards build on this. Vercel fills in

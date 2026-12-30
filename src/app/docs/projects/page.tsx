@@ -145,8 +145,8 @@ export default function Page() {
       <h2 id="on-disk">Where it lives</h2>
       <p>
         Projects, their chats and memory are in{" "}
-        <code>~/Library/Application Support/Meshvy/Projects</code>. Thread
-        worktrees are under <code>~/.meshvy/projects</code>.
+        <code>~/Library/Application Support/OpenConvoy/Projects</code>. Thread
+        worktrees are under <code>~/.openconvoy/projects</code>.
       </p>
     </DocPage>
   )

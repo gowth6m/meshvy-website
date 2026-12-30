@@ -10,7 +10,7 @@ const guarantees = [
   {
     title: "Every thread gets its own worktree",
     detail:
-      "A thread works in a git worktree of the project's folders on its own meshvy/… branch. Two threads never share a checkout, and neither touches yours.",
+      "A thread works in a git worktree of the project's folders on its own openconvoy/… branch. Two threads never share a checkout, and neither touches yours.",
   },
   {
     title: "The coordinator does not change files",
@@ -38,7 +38,7 @@ export default function Safety() {
             <SectionHeading
               eyebrow="your repositories"
               title="Threads ship real work. Nothing lands behind your back."
-              lede="A thread can commit, push its branch and open a pull request, using your own git and GitHub sign-in, when you or the project's instructions ask it to. Meshvy itself only cuts a worktree for each thread: every push happens in a thread you can watch, stop and review."
+              lede="A thread can commit, push its branch and open a pull request, using your own git and GitHub sign-in, when you or the project's instructions ask it to. OpenConvoy itself only cuts a worktree for each thread: every push happens in a thread you can watch, stop and review."
             />
 
             <ul className="mt-9 flex flex-wrap gap-2">

@@ -28,7 +28,7 @@ const runtimes = [
   },
   {
     name: "API",
-    how: "Meshvy's own agent loop",
+    how: "OpenConvoy's own agent loop",
     needs:
       "a key for Anthropic, OpenAI, Google, xAI or OpenRouter, or a local server",
   },
@@ -108,7 +108,7 @@ export default function Models() {
               <h3>One set of project tools, whatever runs the turn</h3>
               <p className="mt-3 text-[0.9375rem] text-dim">
                 API models get the tools directly. A CLI gets them through{" "}
-                <span className="font-mono text-clay">Meshvy mcp</span>, a small
+                <span className="font-mono text-clay">OpenConvoy mcp</span>, a small
                 MCP server inside the app binary that forwards each call to the
                 app over a Unix socket. A Claude coordinator can start a Gemini
                 thread, and the Gemini thread reports back the same way.
@@ -144,7 +144,7 @@ export default function Models() {
               you are signed in, and on which plan.
             </p>
             <p className="mt-4 text-[0.9375rem] text-dim">
-              Meshvy never handles a sign-in itself. Anthropic, Google and xAI
+              OpenConvoy never handles a sign-in itself. Anthropic, Google and xAI
               don&rsquo;t let other apps offer theirs, so the button opens the
               CLI&rsquo;s own sign-in, which finishes on the lab&rsquo;s page.
             </p>
@@ -154,7 +154,7 @@ export default function Models() {
             <figure className="node mx-auto max-w-md overflow-hidden p-1.5 md:p-2">
               <ThemedShot
                 name="settings"
-                alt="Meshvy's Settings: Appearance set to Dark, and Accounts cards for Claude and OpenAI signed in, Gemini offering Sign in with Google, and Grok offering to install Grok Build."
+                alt="OpenConvoy's Settings: Appearance set to Dark, and Accounts cards for Claude and OpenAI signed in, Gemini offering Sign in with Google, and Grok offering to install Grok Build."
                 width={1200}
                 height={1496}
                 sizes="(min-width: 1024px) 28rem, 100vw"

@@ -28,16 +28,16 @@ export const docsNav: DocsGroup[] = [
       {
         title: "Overview",
         href: "/docs",
-        lede: "What Meshvy is, what it needs, and the three ideas the rest of these pages build on.",
+        lede: "What OpenConvoy is, what it needs, and the three ideas the rest of these pages build on.",
         description:
-          "Meshvy documentation: a multi-model workspace for your Mac, where the coordinator and every thread can run on a different model.",
+          "OpenConvoy documentation: a multi-model workspace for your Mac, where the coordinator and every thread can run on a different model.",
       },
       {
         title: "Install",
         href: "/docs/install",
         lede: "One command, or the DMG. What it puts where, and how to check the build is really ours.",
         description:
-          "Install Meshvy with the one-line script or the signed DMG, and verify the release yourself.",
+          "Install OpenConvoy with the one-line script or the signed DMG, and verify the release yourself.",
       },
     ],
   },
@@ -49,21 +49,21 @@ export const docsNav: DocsGroup[] = [
         href: "/docs/projects",
         lede: "A goal, folders, instructions and memory, and the coordinator you talk to about them.",
         description:
-          "How a Meshvy project works: the coordinator, its folders, instructions and memory, and the Overview.",
+          "How a OpenConvoy project works: the coordinator, its folders, instructions and memory, and the Overview.",
       },
       {
         title: "Threads",
         href: "/docs/threads",
         lede: "One piece of work each, in its own worktree, with a checklist and a model picked for it.",
         description:
-          "How Meshvy threads work: worktrees, checklists, decision cards, and how they report back to the coordinator.",
+          "How OpenConvoy threads work: worktrees, checklists, decision cards, and how they report back to the coordinator.",
       },
       {
         title: "Models",
         href: "/docs/models",
-        lede: "The five ways Meshvy runs a model, how to connect your accounts, and how a thread's model is chosen.",
+        lede: "The five ways OpenConvoy runs a model, how to connect your accounts, and how a thread's model is chosen.",
         description:
-          "Run Meshvy threads on Claude Code, Codex, Antigravity, Grok Build, or any model through the Anthropic, OpenAI, Gemini, xAI, OpenRouter or a local API.",
+          "Run OpenConvoy threads on Claude Code, Codex, Antigravity, Grok Build, or any model through the Anthropic, OpenAI, Gemini, xAI, OpenRouter or a local API.",
       },
     ],
   },
@@ -74,21 +74,21 @@ export const docsNav: DocsGroup[] = [
         title: "Keyboard",
         href: "/docs/keyboard",
         lede: "Every shortcut in the app.",
-        description: "Meshvy keyboard shortcuts.",
+        description: "OpenConvoy keyboard shortcuts.",
       },
       {
         title: "Updating",
         href: "/docs/updating",
-        lede: "How Meshvy replaces itself, and how to take it off the machine without losing work.",
+        lede: "How OpenConvoy replaces itself, and how to take it off the machine without losing work.",
         description:
-          "How Meshvy updates itself from GitHub Releases, and what the uninstaller does and refuses to do.",
+          "How OpenConvoy updates itself from GitHub Releases, and what the uninstaller does and refuses to do.",
       },
       {
         title: "Safety",
         href: "/docs/safety",
-        lede: "What Meshvy does to your repositories, what the agents it runs may do, and how to limit them.",
+        lede: "What OpenConvoy does to your repositories, what the agents it runs may do, and how to limit them.",
         description:
-          "What Meshvy does to a repository, what agents in a thread may do, and the setting that limits them.",
+          "What OpenConvoy does to a repository, what agents in a thread may do, and the setting that limits them.",
       },
     ],
   },

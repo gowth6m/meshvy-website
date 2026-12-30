@@ -16,7 +16,7 @@ export const metadata: Metadata = {
   },
   description: site.description,
   keywords: [
-    "Meshvy",
+    "OpenConvoy",
     "Claude Code",
     "coding agents",
     "git worktree",
