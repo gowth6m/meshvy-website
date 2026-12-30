@@ -1,5 +1,6 @@
 import LabIcon, { type LabName } from "@/components/brand/lab-icon"
 import CodeNode from "@/components/elements/code-node"
+import ModelRouting from "@/components/elements/model-routing"
 import Reveal from "@/components/elements/reveal"
 
 const runtimes: { lab: LabName; name: string; how: string; needs: string }[] = [
@@ -61,10 +62,12 @@ export default function Models() {
           </p>
         </Reveal>
 
-        {/* The section's picture goes here: a coordinator handing threads
-            to different models. It is being drawn separately. */}
+        {/* A coordinator handing threads to different models. */}
+        <Reveal delay={0.04} className="heading-gap">
+          <ModelRouting />
+        </Reveal>
 
-        <Reveal delay={0.06} className="heading-gap">
+        <Reveal delay={0.06} className="mt-12">
           <ul className="divide-y divide-hair border-y border-hair">
             {runtimes.map((runtime) => (
               <li
