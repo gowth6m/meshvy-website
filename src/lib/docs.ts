@@ -49,7 +49,7 @@ export const docsNav: DocsGroup[] = [
         href: "/docs/projects",
         lede: "A goal, folders, instructions and memory, and the coordinator you talk to about them.",
         description:
-          "How a OpenConvoy project works: the coordinator, its folders, instructions and memory, and the Overview.",
+          "How an OpenConvoy project works: the coordinator, its folders, instructions and memory, and the Overview.",
       },
       {
         title: "Threads",

@@ -27,7 +27,7 @@ export const site = {
   download: "/download",
   // The repository is public, so this needs no gh CLI and no sign-in.
   install:
-    "curl -fsSL https://raw.githubusercontent.com/gowth6m/openconvoy/main/Scripts/install.sh | bash",
+    "curl -fsSL https://openconvoy.com/install.sh | bash",
 } as const
 
 // Canonical links, the sitemap and share cards build on this. Vercel fills in

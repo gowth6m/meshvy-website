@@ -153,10 +153,10 @@ export default function Models() {
           <Reveal delay={0.08}>
             <figure className="node mx-auto max-w-md overflow-hidden p-1.5 md:p-2">
               <ThemedShot
-                name="settings"
-                alt="OpenConvoy's Settings: Appearance set to Dark, and Accounts cards for Claude and OpenAI signed in, Gemini offering Sign in with Google, and Grok offering to install Grok Build."
-                width={1200}
-                height={1496}
+                name="oc-settings"
+                alt="OpenConvoy's Settings open on Accounts: Claude and OpenAI connected, Gemini offering Sign in with Google, and Grok offering to install Grok Build."
+                width={1880}
+                height={1584}
                 sizes="(min-width: 1024px) 28rem, 100vw"
                 className="rounded-md md:rounded-sm"
               />

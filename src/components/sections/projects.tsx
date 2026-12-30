@@ -110,10 +110,10 @@ export default function Projects() {
         <Reveal className="heading-gap">
           <figure className="node overflow-hidden p-1.5 md:p-2">
             <ThemedShot
-              name="project"
+              name="oc-project"
               alt="The Checkout revamp project in OpenConvoy: the coordinator has started three threads, and the Overview on the right sorts them into waiting on you, ready for review and working."
               width={2880}
-              height={1368}
+              height={1354}
               sizes="(min-width: 1280px) 76rem, 100vw"
               className="rounded-md md:rounded-sm"
             />
