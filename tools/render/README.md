@@ -8,6 +8,7 @@ and screenshot the element, or drive a headless one.
 |---|---|
 | `icon.html` | `public/favicon/*` and `public/favicon/favicon.svg` |
 | `og.html` | `public/og-image.png` (1200×630) |
+| `mark.mjs` | every SVG in `public/brand/` (and the app's `Resources/brand/`): `node tools/render/mark.mjs public/brand` |
 
 With [gstack browse](https://github.com/gowth6m/gstack):
 

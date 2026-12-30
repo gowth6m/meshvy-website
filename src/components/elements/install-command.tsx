@@ -49,11 +49,11 @@ export default function InstallCommand({ className }: { className?: string }) {
     <div
       className={cn(
         "group flex items-start gap-2 rounded-xl border border-hair bg-panel py-2 ps-3 pe-2 text-start lg:items-center",
-        "transition-colors duration-200 focus-within:border-clay/60 hover:border-dim/50",
+        "transition-colors duration-200 focus-within:border-cobalt/60 hover:border-dim/50",
         className
       )}
     >
-      <span aria-hidden className="font-mono text-sm leading-9 text-clay">
+      <span aria-hidden className="font-mono text-sm leading-9 text-cobalt">
         $
       </span>
       {/* Wraps where there is no room and sits on one line where there is, so
@@ -69,10 +69,10 @@ export default function InstallCommand({ className }: { className?: string }) {
       <button
         type="button"
         onClick={copy}
-        className="inline-flex size-9 shrink-0 items-center justify-center rounded-md text-dim transition-colors hover:bg-raised hover:text-ink focus-visible:ring-2 focus-visible:ring-clay focus-visible:outline-none"
+        className="inline-flex size-9 shrink-0 items-center justify-center rounded-md text-dim transition-colors hover:bg-raised hover:text-ink focus-visible:ring-2 focus-visible:ring-cobalt focus-visible:outline-none"
       >
         {state === "copied" ? (
-          <CheckIcon className="size-4 text-clay" />
+          <CheckIcon className="size-4 text-cobalt" />
         ) : (
           <CopyIcon className="size-4" />
         )}

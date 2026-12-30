@@ -57,7 +57,7 @@ function PagerLink({
     <Link
       href={entry.href}
       className={cn(
-        "flex h-full flex-col gap-1 rounded-xl border border-hair bg-panel p-4 transition-colors hover:border-dim/50 focus-visible:ring-2 focus-visible:ring-clay focus-visible:outline-none",
+        "flex h-full flex-col gap-1 rounded-xl border border-hair bg-panel p-4 transition-colors hover:border-dim/50 focus-visible:ring-2 focus-visible:ring-cobalt focus-visible:outline-none",
         isNext && "text-end"
       )}
     >

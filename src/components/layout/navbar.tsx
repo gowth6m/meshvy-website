@@ -38,7 +38,7 @@ export default function Navbar() {
           <a
             href="#main-content"
             aria-label={`${site.name} home`}
-            className="inline-flex rounded-full focus-visible:ring-2 focus-visible:ring-clay focus-visible:outline-none"
+            className="inline-flex rounded-full focus-visible:ring-2 focus-visible:ring-cobalt focus-visible:outline-none"
           >
             <Wordmark />
           </a>
@@ -51,7 +51,7 @@ export default function Navbar() {
             <li key={link.href}>
               <NavLink
                 link={link}
-                className="inline-flex items-center gap-1 rounded-sm whitespace-nowrap transition-colors duration-200 hover:text-ink focus-visible:ring-2 focus-visible:ring-clay focus-visible:outline-none"
+                className="inline-flex items-center gap-1 rounded-sm whitespace-nowrap transition-colors duration-200 hover:text-ink focus-visible:ring-2 focus-visible:ring-cobalt focus-visible:outline-none"
               >
                 {link.label}
                 {link.external && (
@@ -93,7 +93,7 @@ export default function Navbar() {
             <SheetContent side="right">
               <SheetHeader>
                 <SheetTitle className="sr-only">Menu</SheetTitle>
-                <Mark className="size-6" />
+                <Mark className="h-6 w-9" />
               </SheetHeader>
 
               {/* The install one-liner is too long to set in a 280px drawer,

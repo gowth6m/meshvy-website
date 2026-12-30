@@ -72,15 +72,15 @@ export default function Page() {
         <span className="text-dim">{"                  "}</span>
         <span className="text-amber">claude-code:claude-opus-5-5</span>
         {"\n  "}
-        <span className="text-clay">Add Apple Pay to checkout</span>
+        <span className="text-cobalt">Add Apple Pay to checkout</span>
         <span className="text-dim">{"   "}</span>
         <span className="text-amber">claude-code:claude-sonnet-5-5</span>
         {"\n  "}
-        <span className="text-clay">Audit accessibility</span>
+        <span className="text-cobalt">Audit accessibility</span>
         <span className="text-dim">{"         "}</span>
         <span className="text-amber">google:gemini-3.1-pro</span>
         {"\n  "}
-        <span className="text-clay">Speed up the cart API</span>
+        <span className="text-cobalt">Speed up the cart API</span>
         <span className="text-dim">{"       "}</span>
         <span className="text-amber">codex:gpt-6.3-astra</span>
       </CodeNode>
@@ -104,7 +104,7 @@ export default function Page() {
                           over it rather than being a word inside it. */}
                       <Link
                         href={entry.href}
-                        className="flex items-center gap-1.5 after:absolute after:inset-0 after:rounded-xl focus-visible:ring-2 focus-visible:ring-clay focus-visible:outline-none"
+                        className="flex items-center gap-1.5 after:absolute after:inset-0 after:rounded-xl focus-visible:ring-2 focus-visible:ring-cobalt focus-visible:outline-none"
                       >
                         {entry.title}
                         <ArrowRightIcon className="size-3.5 text-dim" />

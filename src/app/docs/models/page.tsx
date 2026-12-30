@@ -56,7 +56,7 @@ export default function Page() {
             {runtimes.map((runtime) => (
               <TableRow key={runtime.name}>
                 <TableCell className="text-ink">{runtime.name}</TableCell>
-                <TableCell className="font-mono text-xs text-clay">
+                <TableCell className="font-mono text-xs text-cobalt">
                   {runtime.how}
                 </TableCell>
                 <TableCell className="whitespace-normal text-dim">
@@ -114,7 +114,7 @@ export default function Page() {
             {keys.map((key) => (
               <TableRow key={key.provider}>
                 <TableCell className="text-ink">{key.provider}</TableCell>
-                <TableCell className="text-end font-mono text-[0.8125rem] text-clay">
+                <TableCell className="text-end font-mono text-[0.8125rem] text-cobalt">
                   {key.variable}
                 </TableCell>
               </TableRow>

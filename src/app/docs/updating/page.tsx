@@ -80,7 +80,7 @@ export default function Page() {
         <span className="text-dim">
           /Applications/OpenConvoy.app/Contents/Resources/uninstall.sh{" "}
         </span>
-        <span className="text-clay">--dry-run</span>
+        <span className="text-cobalt">--dry-run</span>
         <span className="text-dim"> # look first</span>
         {"\n"}
         <span className="text-dim">
@@ -105,7 +105,7 @@ export default function Page() {
           <TableBody>
             {flags.map((flag) => (
               <TableRow key={flag.flag}>
-                <TableCell className="font-mono text-[0.8125rem] text-clay">
+                <TableCell className="font-mono text-[0.8125rem] text-cobalt">
                   {flag.flag}
                 </TableCell>
                 <TableCell className="text-dim">{flag.detail}</TableCell>

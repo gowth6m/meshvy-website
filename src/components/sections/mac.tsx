@@ -64,7 +64,7 @@ export default function Mac() {
           {traits.map((trait, index) => (
             <Reveal key={trait.title} delay={index * 0.06}>
               <div className="border-t border-hair pt-5">
-                <trait.icon className="size-4 text-clay" />
+                <trait.icon className="size-4 text-cobalt" />
                 <p className="mt-4 font-display text-[0.9375rem] font-semibold tracking-[-0.015em] text-ink">
                   {trait.title}
                 </p>
@@ -88,7 +88,7 @@ export default function Mac() {
                   key={shortcut.keys}
                   className="flex items-baseline gap-4 border-b border-hair/60 py-4"
                 >
-                  <kbd className="w-12 shrink-0 font-mono text-[0.8125rem] text-clay">
+                  <kbd className="w-12 shrink-0 font-mono text-[0.8125rem] text-cobalt">
                     {shortcut.keys}
                   </kbd>
                   <span className="text-sm text-dim">{shortcut.label}</span>
@@ -100,7 +100,7 @@ export default function Mac() {
               The rest is in{" "}
               <a
                 href={site.docs}
-                className="rounded-sm text-clay underline decoration-clay/40 underline-offset-4 transition-colors hover:decoration-clay focus-visible:ring-2 focus-visible:ring-clay focus-visible:outline-none"
+                className="rounded-sm text-cobalt underline decoration-cobalt/40 underline-offset-4 transition-colors hover:decoration-cobalt focus-visible:ring-2 focus-visible:ring-cobalt focus-visible:outline-none"
               >
                 the docs
               </a>

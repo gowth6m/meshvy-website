@@ -4,12 +4,12 @@
 
 /*
   OpenConvoy's palette is the app's own (DesignSystem/Theme.swift): warm off-white
-  paper and near-black ink in light, a warm charcoal in dark, and Claude's clay
-  as the one accent in both. The site follows the system appearance, the way
+  paper and near-black ink in light, a warm charcoal in dark, and OpenConvoy's
+  cobalt as the one accent in both. The site follows the system appearance, the way
   the app does on "Match System", so a screenshot of the app in either theme
   lands on the surface it was drawn on.
 
-  Two accents, and only two. Clay is the brand and anything live or
+  Two accents, and only two. Cobalt is the brand and anything live or
   actionable; amber is a string: a model id, a path you would type.
 
   The values below are dark; the light ones are set on :root further down,
@@ -21,7 +21,7 @@
   --color-panel: #30302e; /* a surface on it: a card, a message */
   --color-raised: #3a3937; /* a well inside a surface */
   --color-hair: #3e3d3a; /* hairlines, borders, edges */
-  --color-clay: #d97757; /* the accent */
+  --color-cobalt: #5b7cfa; /* the accent */
   --color-amber: #d4a24c; /* a model id, a string */
   --color-ink: #eceae3; /* body copy */
   --color-dim: #aaa79d; /* everything secondary */
@@ -29,7 +29,7 @@
   --color-sky: #7ea6d8;
   --color-rose: #e0707a;
   --color-lilac: #b09adb;
-  --color-on-clay: #ffffff;
+  --color-on-cobalt: #ffffff;
   --shadow-color: #0c0b0a;
 
   --font-display: var(--font-host-grotesk);
@@ -124,10 +124,10 @@
   --card-foreground: var(--color-ink);
   --popover: var(--color-panel);
   --popover-foreground: var(--color-ink);
-  /* Clay carries the primary action with white on it, as the app's send
+  /* Cobalt carries the primary action with white on it, as the app's send
      button and selected options do. */
-  --primary: var(--color-clay);
-  --primary-foreground: var(--color-on-clay);
+  --primary: var(--color-cobalt);
+  --primary-foreground: var(--color-on-cobalt);
   --secondary: var(--color-raised);
   --secondary-foreground: var(--color-ink);
   --muted: var(--color-raised);
@@ -137,7 +137,7 @@
   --destructive: #e5736b;
   --border: var(--color-hair);
   --input: #4d4b47;
-  --ring: var(--color-clay);
+  --ring: var(--color-cobalt);
   --radius: 0.625rem;
   /* The docs sidebar is a panel on the canvas, like a node in the app: one
      step up from the void it sits on, divided from it by a hairline. */
@@ -146,10 +146,10 @@
   --sidebar-accent: var(--color-raised);
   --sidebar-accent-foreground: var(--color-ink);
   --sidebar-border: var(--color-hair);
-  --sidebar-ring: var(--color-clay);
+  --sidebar-ring: var(--color-cobalt);
 }
 
-/* The light theme: paper and ink, with the deeper clay the app uses on a
+/* The light theme: paper and ink, with the deeper cobalt the app uses on a
    light background so the accent holds its contrast against white. */
 @media (prefers-color-scheme: light) {
   :root {
@@ -157,7 +157,7 @@
     --color-panel: #ffffff;
     --color-raised: #f0eee6;
     --color-hair: #e3e0d6;
-    --color-clay: #c6613f;
+    --color-cobalt: #3d5fe0;
     --color-amber: #a87a1f;
     --color-ink: #1f1e1d;
     --color-dim: #65635c;
@@ -193,8 +193,8 @@
     /* The parts the browser draws take the palette too: the scrollbar on a
        code node, the caret and selection, any native control. */
     scrollbar-color: var(--color-hair) transparent;
-    accent-color: var(--color-clay);
-    caret-color: var(--color-clay);
+    accent-color: var(--color-cobalt);
+    caret-color: var(--color-cobalt);
   }
   body {
     @apply bg-background font-text text-foreground antialiased;
@@ -232,8 +232,8 @@
     @apply text-pretty;
   }
   ::selection {
-    background: var(--color-clay);
-    color: var(--color-on-clay);
+    background: var(--color-cobalt);
+    color: var(--color-on-cobalt);
   }
   button:not(:disabled),
   [role="button"]:not(:disabled) {
@@ -308,7 +308,7 @@
       @apply font-medium text-ink;
     }
     & a {
-      @apply rounded-sm text-clay underline decoration-clay/40 underline-offset-4 transition-colors hover:decoration-clay focus-visible:ring-2 focus-visible:ring-clay focus-visible:outline-none;
+      @apply rounded-sm text-cobalt underline decoration-cobalt/40 underline-offset-4 transition-colors hover:decoration-cobalt focus-visible:ring-2 focus-visible:ring-cobalt focus-visible:outline-none;
     }
     /* A term, a path, a flag — but not a whole block, which CodeNode owns.
        clone so a two-word term that wraps gets a box on each line rather than
@@ -346,7 +346,7 @@
     @apply inline-flex items-center gap-1.5 rounded-md border border-hair bg-raised px-2 py-0.5 font-mono text-xs;
   }
 
-  /* The clay bloom under a board, as if the canvas were lit from beneath it.
+  /* The cobalt bloom under a board, as if the canvas were lit from beneath it.
      It goes on a wrapper, never on the node itself — a node clips its own
      overflow — and it spills past the bottom edge, because a glow behind an
      opaque screenshot is a glow nobody sees. */
@@ -359,7 +359,7 @@
     inset: 35% -4% -14%;
     background: radial-gradient(
       ellipse 58% 62% at 50% 72%,
-      color-mix(in oklab, var(--color-clay) 22%, transparent),
+      color-mix(in oklab, var(--color-cobalt) 22%, transparent),
       transparent 70%
     );
     filter: blur(64px);

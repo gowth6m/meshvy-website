@@ -42,7 +42,7 @@ export default function DocsSidebar() {
           href="/"
           onClick={close}
           aria-label={`${site.name} home`}
-          className="inline-flex w-fit rounded-md focus-visible:ring-2 focus-visible:ring-clay focus-visible:outline-none"
+          className="inline-flex w-fit rounded-md focus-visible:ring-2 focus-visible:ring-cobalt focus-visible:outline-none"
         >
           <Wordmark />
         </Link>
@@ -62,7 +62,7 @@ export default function DocsSidebar() {
                     <SidebarMenuButton
                       asChild
                       isActive={pathname === entry.href}
-                      className="data-[active=true]:text-clay"
+                      className="data-[active=true]:text-cobalt"
                     >
                       <Link href={entry.href} onClick={close}>
                         {entry.title}

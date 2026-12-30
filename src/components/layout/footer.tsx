@@ -42,7 +42,7 @@ export default function Footer() {
       <div className="container py-14 md:py-16">
         <div className="grid gap-12 md:grid-cols-[1.4fr_repeat(3,minmax(0,0.6fr))] md:gap-8">
           <div className="max-w-xs">
-            <Mark className="size-7" />
+            <Mark className="h-7 w-10" />
             <p className="mt-5 text-sm text-dim">
               A multi-model workspace for your Mac, where the coordinator and
               every thread can run on a different model.
@@ -56,7 +56,7 @@ export default function Footer() {
               <ul className="mt-4 space-y-2.5">
                 {column.links.map((link) => {
                   const className =
-                    "rounded-sm text-sm text-dim transition-colors hover:text-ink focus-visible:ring-2 focus-visible:ring-clay focus-visible:outline-none"
+                    "rounded-sm text-sm text-dim transition-colors hover:text-ink focus-visible:ring-2 focus-visible:ring-cobalt focus-visible:outline-none"
                   const external = "external" in link && link.external
 
                   return (
@@ -104,7 +104,7 @@ export default function Footer() {
             <a
               href={site.authorUrl}
               {...externalLink(site.author)}
-              className="rounded-sm text-ink/80 underline decoration-hair underline-offset-4 transition-colors hover:text-ink hover:decoration-dim focus-visible:ring-2 focus-visible:ring-clay focus-visible:outline-none"
+              className="rounded-sm text-ink/80 underline decoration-hair underline-offset-4 transition-colors hover:text-ink hover:decoration-dim focus-visible:ring-2 focus-visible:ring-cobalt focus-visible:outline-none"
             >
               {site.author}
             </a>
