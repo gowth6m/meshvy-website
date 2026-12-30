@@ -1,6 +1,5 @@
-import Image from "next/image"
-
 import CodeNode from "@/components/elements/code-node"
+import ModelRouting from "@/components/elements/model-routing"
 import Reveal from "@/components/elements/reveal"
 import SectionHeading from "@/components/elements/section-heading"
 import ThemedShot from "@/components/elements/themed-shot"
@@ -57,18 +56,10 @@ export default function Models() {
           />
         </Reveal>
 
-        {/* Artwork, not a capture: one stone per lab, in the colours the
-            app gives each lab's model badges. */}
+        {/* The section in one picture: the coordinator hands each piece of
+            work to a thread on a different lab's model. */}
         <Reveal delay={0.04} className="heading-gap">
-          <div className="node relative aspect-[4/3] overflow-hidden sm:aspect-[2/1]">
-            <Image
-              src="/art/models-dark.webp"
-              alt=""
-              fill
-              sizes="(min-width: 1280px) 76rem, 100vw"
-              className="object-cover object-[50%_55%]"
-            />
-          </div>
+          <ModelRouting />
         </Reveal>
 
         <Reveal delay={0.06} className="mt-6">

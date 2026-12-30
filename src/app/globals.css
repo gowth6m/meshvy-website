@@ -29,6 +29,9 @@
   --color-sky: #7ea6d8;
   --color-rose: #e0707a;
   --color-lilac: #b09adb;
+  /* Claude's clay, kept only for Anthropic's lab badge, as in the app. */
+  --color-clay: #d97757;
+  --color-stone: #8a877e; /* a local model's badge */
   --color-on-cobalt: #ffffff;
   --shadow-color: #0c0b0a;
 
@@ -165,6 +168,7 @@
     --color-sky: #3f6fae;
     --color-rose: #c0434f;
     --color-lilac: #7a5fb5;
+    --color-clay: #c6613f;
     --shadow-color: #8a7f6a;
     --input: #cfcbbf;
     --destructive: #c0434f;
