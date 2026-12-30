@@ -1,5 +1,5 @@
 export const site = {
-  name: "Meshvy",
+  name: "OpenConvoy",
   tagline: "One workspace for every AI model",
   description:
     "A multi-model workspace for your Mac: you talk to a coordinator, it starts a thread for each piece of work, and each one runs on the model that suits it. Claude Code, Codex, Antigravity and Grok Build through your own subscriptions, or Anthropic, OpenAI, Gemini, xAI, OpenRouter and local models through an API key.",

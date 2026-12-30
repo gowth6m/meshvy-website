@@ -30,13 +30,13 @@ export default function Page() {
       </div>
 
       <p>
-        Meshvy needs at least one way to run a model: a signed-in{" "}
+        OpenConvoy needs at least one way to run a model: a signed-in{" "}
         <a href={site.claudeCode} target="_blank" rel="noreferrer">
           Claude Code
         </a>
         , Codex, Antigravity or Grok Build, or an API key you add in{" "}
         <strong>Settings → Accounts</strong>. There is nothing to sign in to for
-        Meshvy itself.
+        OpenConvoy itself.
       </p>
 
       <h2 id="installing">Installing</h2>
@@ -68,7 +68,7 @@ export default function Page() {
 
         <TabsContent value="dmg" className="mt-5">
           <p className="mt-0">
-            Open the disk image and drag Meshvy to Applications. The download
+            Open the disk image and drag OpenConvoy to Applications. The download
             link resolves to the newest release at the moment you click it.
           </p>
           <Button asChild className="mt-6">
@@ -90,7 +90,7 @@ export default function Page() {
       </p>
       <CodeNode className="mt-6">
         <span className="text-dim">./Scripts/verify-release.sh </span>
-        <span className="text-amber">/Applications/Meshvy.app</span>
+        <span className="text-amber">/Applications/OpenConvoy.app</span>
       </CodeNode>
 
       <h2 id="first-run">First run</h2>
@@ -110,13 +110,13 @@ export default function Page() {
       <Accordion type="single" collapsible className="mt-6">
         <AccordionItem value="quarantine">
           <AccordionTrigger>
-            &ldquo;Apple could not verify Meshvy is free of malware&rdquo;
+            &ldquo;Apple could not verify OpenConvoy is free of malware&rdquo;
           </AccordionTrigger>
           <AccordionContent>
             Builds before 0.10.1 were unsigned, and macOS refuses the first
             launch of one. Update to a current release — or clear the flag it
             was downloaded with:{" "}
-            <code>xattr -dr com.apple.quarantine /Applications/Meshvy.app</code>
+            <code>xattr -dr com.apple.quarantine /Applications/OpenConvoy.app</code>
             .
           </AccordionContent>
         </AccordionItem>
@@ -130,7 +130,7 @@ export default function Page() {
             <code>claude</code>, <code>codex</code>, <code>agy</code> or{" "}
             <code>grok</code> once in a terminal and finish the sign-in, or use
             the sign-in button in <strong>Settings → Accounts</strong>. For an
-            API model, check its key in <strong>Meshvy → Settings</strong>. The
+            API model, check its key in <strong>OpenConvoy → Settings</strong>. The
             thread&rsquo;s chat shows the error the model returned.
           </AccordionContent>
         </AccordionItem>

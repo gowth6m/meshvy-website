@@ -48,7 +48,7 @@ export function Wordmark({ className }: { className?: string }) {
     <span className={cn("flex items-center gap-2.5", className)}>
       <Mark className="size-6 shrink-0" />
       <span className="font-display text-[1.0625rem] font-semibold tracking-[-0.03em]">
-        Meshvy
+        OpenConvoy
       </span>
     </span>
   )

@@ -116,7 +116,7 @@ export default function Install() {
               <figure className="mx-1.5 mb-1.5 overflow-hidden rounded-md border-t border-hair md:mx-2 md:mb-2 md:rounded-sm">
                 <ThemedShot
                   name="thread"
-                  alt="A Meshvy thread running on Gemini asks whether to fix nine contrast issues or file them, with its checklist above the question and the coordinator's chat beside it."
+                  alt="A OpenConvoy thread running on Gemini asks whether to fix nine contrast issues or file them, with its checklist above the question and the coordinator's chat beside it."
                   width={2880}
                   height={1368}
                   sizes="(min-width: 1024px) 72rem, 100vw"

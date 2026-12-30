@@ -22,7 +22,7 @@ export default function Page() {
   return (
     <DocPage href={HREF}>
       <p>
-        Meshvy is a multi-model workspace for your Mac. You talk to a
+        OpenConvoy is a multi-model workspace for your Mac. You talk to a
         coordinator; it starts a thread for each piece of work and tells you how
         each one went. The coordinator and every thread can run on a different
         model: Claude, GPT, Gemini, Grok, anything on OpenRouter, or a model on
@@ -62,7 +62,7 @@ export default function Page() {
         </li>
         <li>
           <strong>Every thread has its own worktree.</strong> Threads work on
-          their own <code>meshvy/…</code> branch in a git worktree of the
+          their own <code>openconvoy/…</code> branch in a git worktree of the
           project&rsquo;s folders, so they never share a checkout.
         </li>
       </ol>

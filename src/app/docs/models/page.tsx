@@ -26,7 +26,7 @@ const runtimes = [
   },
   {
     name: "API",
-    how: "Meshvy's own agent loop",
+    how: "OpenConvoy's own agent loop",
     needs: "an API key, or a local server",
   },
 ]
@@ -37,7 +37,7 @@ const keys = [
   { provider: "Google", variable: "GEMINI_API_KEY" },
   { provider: "xAI", variable: "XAI_API_KEY" },
   { provider: "OpenRouter", variable: "OPENROUTER_API_KEY" },
-  { provider: "Local server", variable: "MESHVY_LOCAL_URL" },
+  { provider: "Local server", variable: "OPENCONVOY_LOCAL_URL" },
 ]
 
 export const metadata: Metadata = docsMetadata(HREF)
@@ -47,7 +47,7 @@ export default function Page() {
     <DocPage href={HREF}>
       <p>
         The coordinator and every thread each run on one model, and any of them
-        can be changed at any time. Meshvy can run a model five ways.
+        can be changed at any time. OpenConvoy can run a model five ways.
       </p>
 
       <div className="mt-6 overflow-hidden rounded-xl border border-hair bg-panel">
@@ -70,7 +70,7 @@ export default function Page() {
 
       <h2 id="accounts">Accounts</h2>
       <p>
-        <strong>Meshvy → Settings → Accounts</strong> has a card for Claude,
+        <strong>OpenConvoy → Settings → Accounts</strong> has a card for Claude,
         OpenAI, Gemini and Grok. Each one connects the lab two ways: your
         subscription, through the lab&rsquo;s own CLI (Claude Code, Codex,
         Antigravity or Grok Build), or an API key, with a link to where the key
@@ -79,33 +79,33 @@ export default function Page() {
         and on which plan.
       </p>
       <p>
-        Meshvy never handles a subscription sign-in itself. Anthropic, Google
+        OpenConvoy never handles a subscription sign-in itself. Anthropic, Google
         and xAI don&rsquo;t let other apps offer their sign-in, so the button
         opens the CLI&rsquo;s own sign-in in Terminal, which finishes on the
-        lab&rsquo;s page, and Meshvy checks again when you come back.
+        lab&rsquo;s page, and OpenConvoy checks again when you come back.
       </p>
 
       <h2 id="cli">Agent CLIs</h2>
       <p>
         A CLI runs headless with your own sign-in and subscription, and with its
-        own tools for reading, editing and running code. Meshvy resumes the same
+        own tools for reading, editing and running code. OpenConvoy resumes the same
         CLI session on each turn, and gives it the project tools through{" "}
-        <code>Meshvy mcp</code>, an MCP server inside the app binary that
-        forwards each call to the app over a Unix socket. Meshvy looks for the
+        <code>OpenConvoy mcp</code>, an MCP server inside the app binary that
+        forwards each call to the app over a Unix socket. OpenConvoy looks for the
         CLIs on your PATH and in the usual install folders;{" "}
-        <strong>Meshvy → Settings</strong> shows which it found.
+        <strong>OpenConvoy → Settings</strong> shows which it found.
       </p>
 
       <h2 id="api">API models</h2>
       <p>
-        For an API model, Meshvy runs the agent loop itself, with tools to read,
+        For an API model, OpenConvoy runs the agent loop itself, with tools to read,
         write, edit, list and search files and run commands, all confined to the
         thread&rsquo;s folder. It speaks Anthropic&rsquo;s Messages API, Chat
         Completions (OpenAI, OpenRouter, and local servers such as Ollama or LM
         Studio), Gemini&rsquo;s API and xAI&rsquo;s API for Grok.
       </p>
       <p>
-        Add keys in <strong>Meshvy → Settings → Accounts</strong>; they are kept
+        Add keys in <strong>OpenConvoy → Settings → Accounts</strong>; they are kept
         in your login keychain. A key in the environment works too:
       </p>
       <div className="mt-6 overflow-hidden rounded-xl border border-hair bg-panel">

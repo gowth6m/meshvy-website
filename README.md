@@ -1,6 +1,6 @@
-# Meshvy website
+# OpenConvoy website
 
-The landing site for [Meshvy](https://github.com/gowth6m/meshvy) — a native
+The landing site for [OpenConvoy](https://github.com/gowth6m/meshvy) — a native
 macOS app for running coding agents across several repositories at once, on an
 infinite canvas.
 
@@ -52,7 +52,7 @@ dot field, `.node` is the card chrome (hairline, panel fill, title bar), and
 
 `public/shots/` holds real captures of the app, each as a `-light` and a
 `-dark` PNG; `ThemedShot` shows the one that matches the page. The app can draw
-its own with `Meshvy --snapshot out.png [--thread ID]`. Replace a file in place
+its own with `OpenConvoy --snapshot out.png [--thread ID]`. Replace a file in place
 and the page picks it up.
 
 `public/art/` holds the artwork (the threads behind the hero, the stones in

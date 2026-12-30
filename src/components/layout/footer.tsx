@@ -8,7 +8,7 @@ const columns = [
   {
     // The nav keeps four entries; the footer is where the sections the
     // Features link covers get named one by one.
-    heading: "Meshvy",
+    heading: "OpenConvoy",
     links: [
       { label: "Projects", href: "#projects" },
       { label: "Any model", href: "#models" },
@@ -86,7 +86,7 @@ export default function Footer() {
 
         <div className="mt-14 flex flex-col gap-4 border-t border-hair pt-8 text-xs text-dim md:flex-row md:items-start md:justify-between">
           <p className="max-w-2xl">
-            Source-available, not open source. You may run Meshvy and fork or
+            Source-available, not open source. You may run OpenConvoy and fork or
             modify it for your own use, including at work — you may not
             redistribute it or offer it to others as a service. The terminal
             emulator,{" "}

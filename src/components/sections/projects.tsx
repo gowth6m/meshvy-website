@@ -111,7 +111,7 @@ export default function Projects() {
           <figure className="node overflow-hidden p-1.5 md:p-2">
             <ThemedShot
               name="project"
-              alt="The Checkout revamp project in Meshvy: the coordinator has started three threads, and the Overview on the right sorts them into waiting on you, ready for review and working."
+              alt="The Checkout revamp project in OpenConvoy: the coordinator has started three threads, and the Overview on the right sorts them into waiting on you, ready for review and working."
               width={2880}
               height={1368}
               sizes="(min-width: 1280px) 76rem, 100vw"

@@ -22,7 +22,7 @@ const traits = [
     icon: TerminalIcon,
     title: "Your CLIs, your subscriptions",
     detail:
-      "Claude Code, Codex, Antigravity and Grok Build run headless with your own sign-in. Meshvy hands them its project tools through an MCP server built into the app.",
+      "Claude Code, Codex, Antigravity and Grok Build run headless with your own sign-in. OpenConvoy hands them its project tools through an MCP server built into the app.",
   },
   {
     icon: ShieldCheckIcon,
@@ -54,7 +54,7 @@ export default function Mac() {
           <SectionHeading
             eyebrow="built for mac"
             title="A native app, not a web page in a window."
-            lede="Meshvy is Swift all the way down, with no dependencies and no runtime shipped beside it. It behaves like a Mac app because it is one, in a bundle Apple has notarised."
+            lede="OpenConvoy is Swift all the way down, with no dependencies and no runtime shipped beside it. It behaves like a Mac app because it is one, in a bundle Apple has notarised."
           />
         </Reveal>
 

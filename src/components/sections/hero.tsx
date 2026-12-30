@@ -147,7 +147,7 @@ export default function Hero() {
           <figure className="node overflow-hidden p-1.5 md:p-2">
             <ThemedShot
               name="queue"
-              alt="A Meshvy project: the coordinator's chat on the left, having started three threads on Claude Sonnet, Gemini and GPT, and on the right a GPT thread working through its checklist with a message queued for its next turn."
+              alt="A OpenConvoy project: the coordinator's chat on the left, having started three threads on Claude Sonnet, Gemini and GPT, and on the right a GPT thread working through its checklist with a message queued for its next turn."
               width={2880}
               height={1368}
               priority
