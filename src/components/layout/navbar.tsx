@@ -17,20 +17,35 @@ import { externalLink } from "@/lib/utils"
 // Two on-page sections and two destinations. The changelog is the
 // repository's own — see site.ts — so it carries the page's external mark.
 const links = [
-  { label: "Features", href: "#features" },
-  { label: "Built for Mac", href: "#mac" },
+  { label: "Features", href: "/#features" },
+  { label: "Built for Mac", href: "/#mac" },
   { label: "Docs", href: site.docs },
   { label: "Changelog", href: site.changelog, external: true },
 ]
 
+// A star glyph without a count: the repository is young, and a number that
+// small would argue against the page rather than for it.
+function GitHubGlyph({ className }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      aria-hidden="true"
+      fill="currentColor"
+      className={className}
+    >
+      <path d="M12 .3a12 12 0 0 0-3.8 23.38c.6.12.83-.26.83-.57L9 21.07c-3.34.72-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.08-.74.09-.73.09-.73 1.2.09 1.83 1.24 1.83 1.24 1.07 1.83 2.81 1.3 3.5 1 .1-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18a4.65 4.65 0 0 1 1.23 3.22c0 4.61-2.8 5.63-5.48 5.92.42.36.81 1.1.81 2.22l-.01 3.29c0 .31.2.69.82.57A12 12 0 0 0 12 .3" />
+    </svg>
+  )
+}
+
 export default function Navbar() {
   return (
-    // Zero-height sticky: the pill floats over the canvas rather than sitting
-    // in a band across it, so the dot field runs unbroken to the top edge.
-    <header className="sticky top-0 z-50 flex h-0 items-start justify-center px-(--nav-inset)">
+    // A flat bar across the top, the way a Mac app's toolbar sits: the page
+    // scrolls under it, blurred, and a hairline marks where it ends.
+    <header className="sticky top-0 z-50 border-b border-hair/70 bg-background/80 backdrop-blur-xl backdrop-saturate-150">
       <nav
         aria-label="Main"
-        className="mt-(--nav-top) flex h-(--nav-height) w-full max-w-(--nav-max-width) items-center justify-between gap-4 rounded-full bg-panel/85 ps-6 pe-2 shadow-lg ring-1 ring-hair backdrop-blur-xl"
+        className="container flex h-(--nav-height) items-center justify-between gap-6"
       >
         {/* flex, not block: an inline-flex link would sit on the text baseline
             and leave the strut's descender below it, riding a few px high. */}
@@ -38,44 +53,41 @@ export default function Navbar() {
           <a
             href="#main-content"
             aria-label={`${site.name} home`}
-            className="inline-flex rounded-full focus-visible:ring-2 focus-visible:ring-cobalt focus-visible:outline-none"
+            className="inline-flex rounded-md focus-visible:ring-2 focus-visible:ring-cobalt focus-visible:outline-none"
           >
             <Wordmark />
           </a>
         </div>
 
-        {/* The row is wider than it was, so the links take the slack rather
-            than sitting between two equal flex-1 halves that squeeze them. */}
-        <ul className="hidden flex-1 items-center justify-center gap-6 text-sm text-dim lg:flex">
-          {links.map((link) => (
-            <li key={link.href}>
-              <NavLink
-                link={link}
-                className="inline-flex items-center gap-1 rounded-sm whitespace-nowrap transition-colors duration-200 hover:text-ink focus-visible:ring-2 focus-visible:ring-cobalt focus-visible:outline-none"
-              >
-                {link.label}
-                {link.external && (
-                  <ArrowUpRightIcon className="size-3 text-dim/60" />
-                )}
-              </NavLink>
-            </li>
-          ))}
-        </ul>
+        <div className="flex items-center justify-end gap-1 md:gap-2">
+          <ul className="me-2 hidden items-center gap-7 text-sm text-dim lg:flex">
+            {links.map((link) => (
+              <li key={link.href}>
+                <NavLink
+                  link={link}
+                  className="inline-flex items-center gap-1 rounded-sm whitespace-nowrap transition-colors duration-200 hover:text-ink focus-visible:ring-2 focus-visible:ring-cobalt focus-visible:outline-none"
+                >
+                  {link.label}
+                  {link.external && (
+                    <ArrowUpRightIcon className="size-3 text-dim/60" />
+                  )}
+                </NavLink>
+              </li>
+            ))}
+          </ul>
 
-        <div className="flex items-center justify-end gap-1">
-          {/* Everything inside the pill is round, so nothing reads as bolted on. */}
           <Button
             asChild
             variant="ghost"
             size="sm"
-            className="hidden rounded-full sm:flex"
+            className="hidden text-ink sm:flex"
           >
             <a href={site.repo} {...externalLink("GitHub")}>
+              <GitHubGlyph className="size-4" />
               GitHub
-              <ArrowUpRightIcon data-icon="inline-end" />
             </a>
           </Button>
-          <Button asChild size="sm" className="rounded-full">
+          <Button asChild size="sm">
             <a href={site.download}>Download</a>
           </Button>
 
@@ -85,7 +97,7 @@ export default function Navbar() {
                 variant="ghost"
                 size="icon-sm"
                 aria-label="Open menu"
-                className="rounded-full lg:hidden"
+                className="lg:hidden"
               >
                 <MenuIcon />
               </Button>
@@ -99,7 +111,7 @@ export default function Navbar() {
               {/* The install one-liner is too long to set in a 280px drawer,
                   so this links down to it rather than reprinting it badly. */}
               <ul className="flex flex-col px-4">
-                {[...links, { label: "Install", href: "#install" }].map(
+                {[...links, { label: "Install", href: "/#install" }].map(
                   (link) => (
                     <li key={link.href} className="border-b border-hair">
                       <SheetClose asChild>
