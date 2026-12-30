@@ -5,8 +5,9 @@ import {
   TerminalIcon,
 } from "lucide-react"
 
+import LabIcon from "@/components/brand/lab-icon"
+import Mark from "@/components/brand/mark"
 import Reveal from "@/components/elements/reveal"
-import SectionHeading from "@/components/elements/section-heading"
 import { site } from "@/lib/site"
 
 // Why it being a Mac app is a feature and not a limitation. Each of these is
@@ -46,26 +47,56 @@ const shortcuts = [
   { keys: "⌘,", label: "Settings: API keys and CLIs" },
 ]
 
+// The page's one long statement, set at display size with the claims lifted
+// to full ink and the rest of the sentence left dim around them.
+function Statement() {
+  const dim = "text-dim/55"
+  return (
+    <p className="font-display text-[clamp(1.9rem,4.4vw,4.25rem)] leading-[1.08] font-semibold tracking-[-0.045em] text-ink">
+      <span className={dim}>OpenConvoy is </span>a native Mac app
+      <span className={dim}> that lets you run </span>
+      any model
+      <span className="mx-[0.2em] inline-flex translate-y-[0.08em] align-baseline">
+        {(["claude", "openai", "gemini", "grok", "ollama"] as const).map(
+          (lab, index) => (
+            <span
+              key={lab}
+              className="inline-flex size-[0.95em] items-center justify-center rounded-[28%] border border-hair bg-panel text-ink"
+              style={{
+                marginInlineStart: index ? "-0.2em" : 0,
+                rotate: `${index % 2 ? 6 : -6}deg`,
+              }}
+            >
+              <LabIcon name={lab} className="size-[0.5em]" />
+            </span>
+          )
+        )}
+      </span>
+      <span className={dim}> on any piece of work, keeps </span>
+      every thread in its own worktree
+      <span className={dim}>, and never pushes anything </span>
+      you can&rsquo;t watch, stop and review
+      <span className={dim}>. Swift all the way down, signed, notarised, and </span>
+      yours to read
+      <Mark className="ms-[0.2em] inline-block h-[0.7em] w-[1.05em] align-baseline" />
+    </p>
+  )
+}
+
 export default function Mac() {
   return (
     <section id="mac" className="section-padding">
       <div className="container">
         <Reveal>
-          <SectionHeading
-            eyebrow="built for mac"
-            title="A native app, not a web page in a window."
-            lede="OpenConvoy is Swift all the way down, with no dependencies and no runtime shipped beside it. It behaves like a Mac app because it is one, in a bundle Apple has notarised."
-          />
+          <Statement />
         </Reveal>
 
-        {/* A spec sheet rather than cards: hairline over each column, the way
-            the app's inspector lists what a node is made of. */}
         <div className="heading-gap grid gap-x-10 gap-y-9 sm:grid-cols-2 lg:grid-cols-4">
           {traits.map((trait, index) => (
             <Reveal key={trait.title} delay={index * 0.06}>
               <div className="border-t border-hair pt-5">
                 <trait.icon className="size-4 text-cobalt" />
-                <p className="mt-4 font-display text-[0.9375rem] font-semibold tracking-[-0.015em] text-ink">
+                <p className="mt-4 font-display text-base font-semibold tracking-[-0.015em] text-ink">
                   {trait.title}
                 </p>
                 <p className="mt-1.5 text-sm text-dim">{trait.detail}</p>
@@ -74,38 +105,37 @@ export default function Mac() {
           ))}
         </div>
 
-        <Reveal className="mt-14 md:mt-20">
-          <div className="canvas rounded-2xl border border-hair px-6 py-10 md:px-10 md:py-12">
-            <p className="eyebrow">the keyboard</p>
-            {/* h3, not h2: the section above already owns the heading. */}
-            <h3 className="mt-4 max-w-xl font-display text-2xl leading-[1.15] font-semibold tracking-[-0.03em] md:text-[2rem]">
-              Reachable without the trackpad.
-            </h3>
+        <Reveal className="mt-20 md:mt-28">
+          <div className="grid gap-10 rounded-3xl border border-hair bg-panel px-6 py-10 md:px-12 md:py-14 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
+            <div>
+              <h3 className="font-display text-3xl leading-[1.05] font-semibold tracking-[-0.04em] md:text-5xl">
+                Reachable without the trackpad.
+              </h3>
+              <p className="mt-6 text-sm text-dim">
+                The rest is in{" "}
+                <a
+                  href={site.docs}
+                  className="rounded-sm text-cobalt underline decoration-cobalt/40 underline-offset-4 transition-colors hover:decoration-cobalt focus-visible:ring-2 focus-visible:ring-cobalt focus-visible:outline-none"
+                >
+                  the docs
+                </a>
+                .
+              </p>
+            </div>
 
-            <ul className="mt-12 grid gap-x-10 gap-y-px sm:grid-cols-2 lg:grid-cols-3 lg:gap-x-14">
+            <ul className="grid gap-x-10 sm:grid-cols-2">
               {shortcuts.map((shortcut) => (
                 <li
                   key={shortcut.keys}
-                  className="flex items-baseline gap-4 border-b border-hair/60 py-4"
+                  className="flex items-center gap-4 border-b border-hair py-4"
                 >
-                  <kbd className="w-12 shrink-0 font-mono text-[0.8125rem] text-cobalt">
+                  <kbd className="inline-flex min-w-14 justify-center rounded-lg border border-hair bg-raised px-2 py-1 font-mono text-[0.8125rem] text-ink">
                     {shortcut.keys}
                   </kbd>
                   <span className="text-sm text-dim">{shortcut.label}</span>
                 </li>
               ))}
             </ul>
-
-            <p className="mt-8 max-w-2xl text-sm text-dim">
-              The rest is in{" "}
-              <a
-                href={site.docs}
-                className="rounded-sm text-cobalt underline decoration-cobalt/40 underline-offset-4 transition-colors hover:decoration-cobalt focus-visible:ring-2 focus-visible:ring-cobalt focus-visible:outline-none"
-              >
-                the docs
-              </a>
-              .
-            </p>
           </div>
         </Reveal>
       </div>

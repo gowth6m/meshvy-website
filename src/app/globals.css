@@ -171,16 +171,10 @@
   }
 }
 
-/* The nav pill's geometry, kept in one place so the bar and the space the hero
-   leaves for it can never drift apart. */
+/* The bar's height, kept in one place so the bar and the space anchored
+   jumps leave for it can never drift apart. */
 :root {
-  --nav-top: 0.75rem;
-  --nav-height: 3.5rem;
-  --nav-max-width: 54rem;
-  --nav-inset: 0.75rem;
-  @media (width >= 48rem) {
-    --nav-top: 1rem;
-  }
+  --nav-height: 3.75rem;
 }
 
 @layer base {
@@ -209,19 +203,18 @@
     font-weight: 600;
     letter-spacing: -0.03em;
   }
-  /* Sized so the headline sets in two lines from the tablet breakpoint up and
-     leaves the first screen to the board, which is the thing being sold. The
-     +1rem term keeps it from collapsing on a narrow window the way a pure vw
-     ramp does. */
+  /* Display type, set large and tight: the page leads with a few big
+     statements and lets the product carry the detail under each one. The
+     +rem terms keep the ramps from collapsing on a narrow window. */
   h1 {
-    font-size: clamp(2.5rem, 4vw + 1rem, 5.5rem);
-    line-height: 0.96;
-    letter-spacing: -0.04em;
+    font-size: clamp(3rem, 5.2vw + 1rem, 6.75rem);
+    line-height: 0.92;
+    letter-spacing: -0.052em;
   }
   h2 {
-    font-size: clamp(1.9rem, 3.6vw, 3rem);
-    line-height: 1.04;
-    letter-spacing: -0.035em;
+    font-size: clamp(2.6rem, 5vw + 0.75rem, 6rem);
+    line-height: 0.94;
+    letter-spacing: -0.05em;
   }
   h3 {
     font-size: 1.1875rem;
@@ -326,7 +319,16 @@
 
 @layer utilities {
   .section-padding {
-    @apply py-20 md:py-24 lg:py-32;
+    @apply py-24 md:py-32 lg:py-40;
+  }
+
+  /* A statement set at reading size but display weight: the lede under a
+     big heading, with the words that matter lifted to full ink. */
+  .lede {
+    @apply text-lg leading-[1.5] tracking-[-0.01em] text-dim md:text-xl;
+    & strong {
+      @apply font-semibold text-ink;
+    }
   }
 
   /* The interval between a section's heading and its content — the tier the
@@ -383,6 +385,33 @@
     animation: word-in 0.72s var(--ease-soft) both;
     @media (prefers-reduced-motion: reduce) {
       animation: none;
+    }
+  }
+
+  /* A lab tile settling into place beside the window, then drifting. */
+  .float-tile {
+    animation:
+      tile-in 0.9s var(--ease-soft) both,
+      tile-drift 7s ease-in-out 1.6s infinite alternate;
+    @media (prefers-reduced-motion: reduce) {
+      animation: none;
+    }
+  }
+  @keyframes tile-in {
+    from {
+      opacity: 0;
+      transform: translateY(24px) scale(0.85);
+      filter: blur(6px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+      filter: blur(0);
+    }
+  }
+  @keyframes tile-drift {
+    to {
+      transform: translateY(-10px);
     }
   }
 

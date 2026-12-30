@@ -1,4 +1,3 @@
-import Image from "next/image"
 import { ArrowDownIcon, ArrowUpRightIcon } from "lucide-react"
 
 import InstallCommand from "@/components/elements/install-command"
@@ -28,102 +27,77 @@ const needs = [
 
 export default function Install() {
   return (
-    <section id="install" className="pt-20 pb-20 md:pt-24 md:pb-28 lg:pt-32">
+    <section id="install" className="section-padding overflow-x-clip">
       <div className="container">
         <Reveal>
-          <div className="bloom">
-            <div className="node overflow-hidden">
-              <div className="relative isolate px-6 pt-12 pb-10 text-center md:px-12 md:pt-16">
-                {/* A cobalt dawn behind the call to action, rendered for each
-                    theme so it rises out of the card's own surface. */}
-                <div aria-hidden className="absolute inset-0 -z-10">
-                  <Image
-                    src="/art/glow-light.webp"
-                    alt=""
-                    fill
-                    sizes="(min-width: 1280px) 76rem, 100vw"
-                    className="object-cover object-bottom opacity-45 dark:hidden"
-                  />
-                  <Image
-                    src="/art/glow-dark.webp"
-                    alt=""
-                    fill
-                    sizes="(min-width: 1280px) 76rem, 100vw"
-                    className="hidden object-cover object-bottom opacity-35 dark:block"
-                  />
-                </div>
-                <p className="eyebrow justify-center">install</p>
-                <h2 className="mx-auto mt-4 max-w-xl">
-                  Make a project. Ask for something.
-                </h2>
-                <p className="mx-auto mt-5 max-w-lg text-[1.0625rem] text-dim">
-                  One command: it downloads the latest release, checks it
-                  against the published SHA-256 and installs it to{" "}
-                  <span className="font-mono text-sm text-amber">
-                    /Applications
-                  </span>
-                  . Run it again to update.
-                </p>
+          <h2 className="max-w-[9em]">
+            Make a project. <span className="text-dim/55">Ask for something.</span>
+          </h2>
+          <p className="lede mt-8 max-w-xl">
+            One command downloads the latest release, checks it against the
+            published SHA-256 and installs it to{" "}
+            <span className="font-mono text-base text-amber">/Applications</span>.{" "}
+            <strong>Run it again to update.</strong>
+          </p>
 
-                <div className="mx-auto mt-9 max-w-3xl">
-                  <InstallCommand />
-                </div>
-
-                <div className="mt-4 flex flex-col justify-center gap-2 sm:flex-row">
-                  <Button asChild size="lg">
-                    <a href={site.download}>
-                      Download the DMG
-                      <ArrowDownIcon data-icon="inline-end" />
-                    </a>
-                  </Button>
-                  <Button asChild size="lg" variant="outline">
-                    <a href={site.repo} {...externalLink("Read the source")}>
-                      Read the source
-                      <ArrowUpRightIcon data-icon="inline-end" />
-                    </a>
-                  </Button>
-                </div>
-
-                <dl className="mx-auto mt-12 grid max-w-3xl gap-6 text-start sm:grid-cols-3">
-                  {needs.map((need) => (
-                    <div key={need.term} className="border-t border-hair pt-4">
-                      <dt className="font-mono text-xs text-ink">
-                        {need.term}
-                      </dt>
-                      <dd className="mt-2 text-sm text-dim">
-                        {need.detail}
-                        {need.link && (
-                          <>
-                            {" "}
-                            <a
-                              href={need.link.href}
-                              {...externalLink(need.link.label)}
-                              className="rounded-sm text-cobalt underline decoration-cobalt/40 underline-offset-4 transition-colors hover:decoration-cobalt focus-visible:ring-2 focus-visible:ring-cobalt focus-visible:outline-none"
-                            >
-                              {need.link.label}
-                            </a>
-                            .
-                          </>
-                        )}
-                      </dd>
-                    </div>
-                  ))}
-                </dl>
-              </div>
-
-              {/* Inset by the node's padding, so its corners sit concentric
-                  with the node's own: outer radius minus the inset. */}
-              <figure className="mx-1.5 mb-1.5 overflow-hidden rounded-md border-t border-hair md:mx-2 md:mb-2 md:rounded-sm">
-                <ThemedShot
-                  name="oc-thread"
-                  alt="An OpenConvoy thread running on Gemini asks whether to fix nine contrast issues or file them, with its checklist above the question and the coordinator's chat beside it."
-                  width={2880}
-                  height={1354}
-                  sizes="(min-width: 1024px) 72rem, 100vw"
-                />
-              </figure>
+          <div className="mt-10 grid max-w-3xl gap-3">
+            <InstallCommand />
+            <div className="flex flex-col gap-3 sm:flex-row">
+              <Button asChild size="lg" className="h-12 rounded-xl px-6 text-base">
+                <a href={site.download}>
+                  Download the DMG
+                  <ArrowDownIcon data-icon="inline-end" />
+                </a>
+              </Button>
+              <Button asChild size="lg" variant="outline" className="h-12 rounded-xl px-6">
+                <a href={site.repo} {...externalLink("Read the source")}>
+                  Read the source
+                  <ArrowUpRightIcon data-icon="inline-end" />
+                </a>
+              </Button>
             </div>
           </div>
+        </Reveal>
+
+        <Reveal delay={0.06} className="heading-gap">
+          <figure className="node overflow-hidden p-1.5 md:p-2">
+            <ThemedShot
+              name="oc-thread"
+              alt="An OpenConvoy thread running on Gemini asks whether to fix nine contrast issues or file them, with its checklist above the question and the coordinator's chat beside it."
+              width={2880}
+              height={1354}
+              sizes="(min-width: 1280px) 76rem, 100vw"
+              className="rounded-md md:rounded-sm"
+            />
+          </figure>
+        </Reveal>
+
+        <Reveal delay={0.08}>
+          <dl className="mt-14 grid gap-8 sm:grid-cols-3">
+            {needs.map((need) => (
+              <div key={need.term} className="border-t border-hair pt-4">
+                <dt className="font-mono text-xs text-ink">
+                  {need.term}
+                </dt>
+                <dd className="mt-2 text-sm text-dim">
+                  {need.detail}
+                  {need.link && (
+                    <>
+                      {" "}
+                      <a
+                        href={need.link.href}
+                        {...externalLink(need.link.label)}
+                        className="rounded-sm text-cobalt underline decoration-cobalt/40 underline-offset-4 transition-colors hover:decoration-cobalt focus-visible:ring-2 focus-visible:ring-cobalt focus-visible:outline-none"
+                      >
+                        {need.link.label}
+                      </a>
+                      .
+                    </>
+                  )}
+                </dd>
+              </div>
+            ))}
+          </dl>
         </Reveal>
       </div>
     </section>

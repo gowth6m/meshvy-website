@@ -1,7 +1,6 @@
 import { CheckIcon } from "lucide-react"
 
 import Reveal from "@/components/elements/reveal"
-import SectionHeading from "@/components/elements/section-heading"
 
 // What a thread may do in git, when you or the project's instructions ask.
 const cans = ["commit", "push its branch", "open a pull request"]
@@ -33,17 +32,21 @@ export default function Safety() {
   return (
     <section id="safety" className="section-padding">
       <div className="container">
-        <div className="grid gap-12 lg:grid-cols-[0.95fr_1.05fr] lg:gap-16">
+        <div className="grid gap-14 lg:grid-cols-2 lg:gap-20">
           <Reveal>
-            <SectionHeading
-              eyebrow="your repositories"
-              title="Threads ship real work. Nothing lands behind your back."
-              lede="A thread can commit, push its branch and open a pull request, using your own git and GitHub sign-in, when you or the project's instructions ask it to. OpenConvoy itself only cuts a worktree for each thread: every push happens in a thread you can watch, stop and review."
-            />
+            <h2 className="max-w-[8em]">
+              Threads ship real work. Nothing lands behind your back.
+            </h2>
+            <p className="lede mt-8 max-w-xl">
+              A thread can <strong>commit, push its branch and open a pull
+              request</strong> with your own git and GitHub sign-in, when you or
+              the project&rsquo;s instructions ask. Every push happens in a
+              thread you can watch, stop and review.
+            </p>
 
             <ul className="mt-9 flex flex-wrap gap-2">
               {cans.map((can) => (
-                <li key={can} className="chip gap-1.5 text-ink">
+                <li key={can} className="chip gap-1.5 py-1 text-ink">
                   <CheckIcon className="size-3 text-cobalt" />
                   {can}
                 </li>
@@ -51,16 +54,16 @@ export default function Safety() {
             </ul>
           </Reveal>
 
-          <Reveal delay={0.08}>
-            <ul className="divide-y divide-hair overflow-hidden rounded-xl border border-hair">
+          <Reveal delay={0.08} className="lg:pt-3">
+            <ul className="divide-y divide-hair border-y border-hair">
               {guarantees.map((guarantee) => (
-                <li key={guarantee.title} className="flex gap-4 bg-panel p-6">
-                  <CheckIcon className="mt-0.5 size-4 shrink-0 text-cobalt" />
+                <li key={guarantee.title} className="flex gap-4 py-6">
+                  <CheckIcon className="mt-1 size-4 shrink-0 text-cobalt" />
                   <div>
-                    <p className="font-display text-[0.9375rem] font-semibold tracking-[-0.015em] text-ink">
+                    <p className="font-display text-base font-semibold tracking-[-0.015em] text-ink">
                       {guarantee.title}
                     </p>
-                    <p className="mt-1.5 text-sm text-dim">
+                    <p className="mt-1.5 text-[0.9375rem] text-dim">
                       {guarantee.detail}
                     </p>
                   </div>

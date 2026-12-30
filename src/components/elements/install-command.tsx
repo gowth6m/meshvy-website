@@ -6,7 +6,14 @@ import { CheckIcon, CopyIcon } from "lucide-react"
 import { site } from "@/lib/site"
 import { cn } from "@/lib/utils"
 
-export default function InstallCommand({ className }: { className?: string }) {
+export default function InstallCommand({
+  className,
+  compact,
+}: {
+  className?: string
+  /** One line at button height, scrolling sideways rather than wrapping. */
+  compact?: boolean
+}) {
   const [state, setState] = useState<"idle" | "copied" | "select">("idle")
   const command = useRef<HTMLElement>(null)
   const timer = useRef<number | undefined>(undefined)
@@ -50,6 +57,7 @@ export default function InstallCommand({ className }: { className?: string }) {
       className={cn(
         "group flex items-start gap-2 rounded-xl border border-hair bg-panel py-2 ps-3 pe-2 text-start lg:items-center",
         "transition-colors duration-200 focus-within:border-cobalt/60 hover:border-dim/50",
+        compact && "h-13 min-w-0 items-center rounded-xl lg:items-center",
         className
       )}
     >
@@ -62,7 +70,11 @@ export default function InstallCommand({ className }: { className?: string }) {
           that it wraps rather than running under the copy button. */}
       <code
         ref={command}
-        className="min-w-0 flex-1 py-2 font-mono text-xs leading-5 break-words whitespace-pre-wrap text-ink/90 lg:py-0 lg:text-[0.78125rem] lg:whitespace-nowrap"
+        className={cn(
+          "min-w-0 flex-1 py-2 font-mono text-xs leading-5 break-words whitespace-pre-wrap text-ink/90 lg:py-0 lg:text-[0.78125rem] lg:whitespace-nowrap",
+          compact &&
+            "no-scrollbar overflow-x-auto py-0 break-normal whitespace-nowrap"
+        )}
       >
         {site.install}
       </code>
