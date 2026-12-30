@@ -34,7 +34,7 @@ export default function Install() {
           <div className="bloom">
             <div className="node overflow-hidden">
               <div className="relative isolate px-6 pt-12 pb-10 text-center md:px-12 md:pt-16">
-                {/* A clay dawn behind the call to action, rendered for each
+                {/* A cobalt dawn behind the call to action, rendered for each
                     theme so it rises out of the card's own surface. */}
                 <div aria-hidden className="absolute inset-0 -z-10">
                   <Image
@@ -98,7 +98,7 @@ export default function Install() {
                             <a
                               href={need.link.href}
                               {...externalLink(need.link.label)}
-                              className="rounded-sm text-clay underline decoration-clay/40 underline-offset-4 transition-colors hover:decoration-clay focus-visible:ring-2 focus-visible:ring-clay focus-visible:outline-none"
+                              className="rounded-sm text-cobalt underline decoration-cobalt/40 underline-offset-4 transition-colors hover:decoration-cobalt focus-visible:ring-2 focus-visible:ring-cobalt focus-visible:outline-none"
                             >
                               {need.link.label}
                             </a>

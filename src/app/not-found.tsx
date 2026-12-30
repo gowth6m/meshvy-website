@@ -14,7 +14,7 @@ export default function NotFoundPage() {
       id="main-content"
       className="canvas container flex min-h-svh flex-col items-center justify-center text-center"
     >
-      <Mark className="size-9" />
+      <Mark className="h-9 w-14" />
       <h1 className="mt-8 text-4xl md:text-5xl">No node here.</h1>
       <p className="mt-4 max-w-sm text-dim">
         That page is not here. The link is broken, or it has moved.

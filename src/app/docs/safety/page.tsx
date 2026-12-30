@@ -72,7 +72,7 @@ export default function Page() {
             key={guarantee.title}
             className="mt-0 flex gap-4 rounded-xl border border-hair bg-panel p-5"
           >
-            <CheckIcon className="mt-0.5 size-4 shrink-0 text-clay" />
+            <CheckIcon className="mt-0.5 size-4 shrink-0 text-cobalt" />
             <div>
               <p className="mt-0 font-display text-[0.9375rem] font-semibold tracking-[-0.015em] text-ink">
                 {guarantee.title}

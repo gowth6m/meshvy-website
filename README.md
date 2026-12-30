@@ -34,7 +34,7 @@ Then open [http://localhost:3000](http://localhost:3000).
 - `src/app/globals.css` holds the design tokens. The palette is the app's own
   (`Packages/DesignSystem/.../Theme.swift` in the app repo): warm charcoal in
   dark (`--color-ground` `#262624`), paper and ink in light (`#FAF9F5`,
-  `#1F1E1D`), and Claude's clay (`--color-clay` `#D97757`, `#C6613F` on light)
+  `#1F1E1D`), and cobalt (`--color-cobalt` `#5B7CFA`, `#3D5FE0` on light)
   as the one accent. The site follows the system appearance: the dark values
   sit in `@theme`, and the light ones override the same variables under
   `prefers-color-scheme: light`. The one other accent is `--color-amber`, for
@@ -46,7 +46,7 @@ Then open [http://localhost:3000](http://localhost:3000).
 
 The structural idea is that the page is the app's canvas. `.canvas` paints the
 dot field, `.node` is the card chrome (hairline, panel fill, title bar), and
-`.bloom` is the clay glow under a screenshot.
+`.bloom` is the cobalt glow under a screenshot.
 
 ### Images
 
@@ -56,12 +56,15 @@ its own with `OpenConvoy --snapshot out.png [--thread ID]`. Replace a file in pl
 and the page picks it up.
 
 `public/art/` holds the artwork (the threads behind the hero, the stones in
-*Any model*, the glow behind *Install*), generated with Higgsfield. It is
-decoration only, never a stand-in for the product. `public/brand/` holds the mark and app icon as supplied — `mark.svg` for light
+*Any model*, the glow behind *Install*), generated with Higgsfield (the clay originals were shifted to cobalt). It is
+decoration only, never a stand-in for the product. `public/brand/` holds the mark and app icon — `mark.svg` for light
 grounds, `mark-on-dark.svg` for dark, `mark-mono.svg` for one ink, plus the two
-app icons. Nothing on the page loads them: the mark is drawn inline by
-`src/components/brand/mark.tsx` so it can take `currentColor` and pulse its
-centre node. They are there to hand out and to render from.
+app icons (`app-icon` on charcoal, `app-icon-cobalt`). All of them are written
+by `node tools/render/mark.mjs <dir>` from one set of numbers: an O linked with
+a C, the O breaking into a convoy of dots. Nothing on the page loads them: the
+mark is drawn inline by `src/components/brand/mark.tsx` so it can take
+`currentColor` and pulse its convoy. They are there to hand out and to render
+from.
 
 `public/og-image.png` and the favicons are rendered from `tools/render/` — see
 the README there, and re-render them if the headline or the mark changes.

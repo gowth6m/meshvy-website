@@ -44,7 +44,7 @@ export default function Safety() {
             <ul className="mt-9 flex flex-wrap gap-2">
               {cans.map((can) => (
                 <li key={can} className="chip gap-1.5 text-ink">
-                  <CheckIcon className="size-3 text-clay" />
+                  <CheckIcon className="size-3 text-cobalt" />
                   {can}
                 </li>
               ))}
@@ -55,7 +55,7 @@ export default function Safety() {
             <ul className="divide-y divide-hair overflow-hidden rounded-xl border border-hair">
               {guarantees.map((guarantee) => (
                 <li key={guarantee.title} className="flex gap-4 bg-panel p-6">
-                  <CheckIcon className="mt-0.5 size-4 shrink-0 text-clay" />
+                  <CheckIcon className="mt-0.5 size-4 shrink-0 text-cobalt" />
                   <div>
                     <p className="font-display text-[0.9375rem] font-semibold tracking-[-0.015em] text-ink">
                       {guarantee.title}

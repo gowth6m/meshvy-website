@@ -56,7 +56,7 @@ export default function Page() {
             somewhere else:
           </p>
           <CodeNode className="mt-5">
-            <span className="text-clay">PREFIX</span>
+            <span className="text-cobalt">PREFIX</span>
             <span className="text-dim">=</span>
             <span className="text-amber">~/Applications</span>
             <span className="text-dim">

@@ -28,13 +28,13 @@ export default function Page() {
       <CodeNode title="on disk" className="mt-6">
         <span className="text-ink">~/.openconvoy/projects/p-4k2…/threads/</span>
         {"\n  "}
-        <span className="text-clay">t-ab12x9q/</span>
+        <span className="text-cobalt">t-ab12x9q/</span>
         {"\n    "}
-        <span className="text-clay">shop-web/</span>
+        <span className="text-cobalt">shop-web/</span>
         <span className="text-dim"> → on </span>
         <span className="text-amber">openconvoy/add-apple-pay-ab12</span>
         {"\n    "}
-        <span className="text-clay">shop-api/</span>
+        <span className="text-cobalt">shop-api/</span>
         <span className="text-dim"> → on </span>
         <span className="text-amber">openconvoy/add-apple-pay-ab12</span>
       </CodeNode>

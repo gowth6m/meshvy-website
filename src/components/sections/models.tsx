@@ -81,7 +81,7 @@ export default function Models() {
                 <span className="font-display text-[0.9375rem] font-semibold tracking-[-0.015em] text-ink">
                   {runtime.name}
                 </span>
-                <code className="font-mono text-xs text-clay">
+                <code className="font-mono text-xs text-cobalt">
                   {runtime.how}
                 </code>
                 <span className="text-sm text-dim">{runtime.needs}</span>
@@ -92,7 +92,7 @@ export default function Models() {
 
         <div className="heading-gap grid gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16">
           <Reveal>
-            <blockquote className="border-s-2 border-clay ps-6">
+            <blockquote className="border-s-2 border-cobalt ps-6">
               <p className="font-display text-xl leading-[1.35] font-semibold tracking-[-0.025em] text-ink md:text-2xl">
                 Every model you can reach, in one searchable list.
               </p>
@@ -108,7 +108,7 @@ export default function Models() {
               <h3>One set of project tools, whatever runs the turn</h3>
               <p className="mt-3 text-[0.9375rem] text-dim">
                 API models get the tools directly. A CLI gets them through{" "}
-                <span className="font-mono text-clay">OpenConvoy mcp</span>, a small
+                <span className="font-mono text-cobalt">OpenConvoy mcp</span>, a small
                 MCP server inside the app binary that forwards each call to the
                 app over a Unix socket. A Claude coordinator can start a Gemini
                 thread, and the Gemini thread reports back the same way.
