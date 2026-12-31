@@ -41,7 +41,8 @@ function AccordionTrigger({
   ...props
 }: React.ComponentProps<typeof AccordionPrimitive.Trigger>) {
   return (
-    <AccordionPrimitive.Header className="flex">
+    // mt-0!: the header is an h3, and docs prose gives every h3 a top margin.
+    <AccordionPrimitive.Header className="mt-0! flex">
       <AccordionPrimitive.Trigger
         data-slot="accordion-trigger"
         className={cn(
@@ -70,9 +71,13 @@ function AccordionContent({
   ...props
 }: React.ComponentProps<typeof AccordionPrimitive.Content>) {
   return (
+    // Mounted even when closed, and hidden with CSS, so a closed item's text
+    // is still in the HTML for search engines and AI crawlers. The cost: it
+    // closes without the slide.
     <AccordionPrimitive.Content
+      forceMount
       data-slot="accordion-content"
-      className="overflow-hidden px-4 text-sm data-open:animate-accordion-down data-closed:animate-accordion-up"
+      className="overflow-hidden px-4 text-sm data-open:animate-accordion-down data-closed:hidden"
       {...props}
     >
       <div

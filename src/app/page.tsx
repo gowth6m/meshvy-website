@@ -2,6 +2,7 @@ import type { Metadata } from "next"
 
 import Footer from "@/components/layout/footer"
 import Navbar from "@/components/layout/navbar"
+import Faq from "@/components/sections/faq"
 import Hero from "@/components/sections/hero"
 import Install from "@/components/sections/install"
 import Mac from "@/components/sections/mac"
@@ -29,6 +30,7 @@ export default function Home() {
         </div>
         <Mac />
         <Safety />
+        <Faq />
         <Install />
       </main>
       <Footer />

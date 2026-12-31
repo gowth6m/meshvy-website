@@ -1,7 +1,9 @@
 import Link from "next/link"
 import { ArrowLeftIcon, ArrowRightIcon } from "lucide-react"
 
+import JsonLd from "@/components/seo/json-ld"
 import { docsPager, findDocsEntry } from "@/lib/docs"
+import { docsGraph } from "@/lib/structured-data"
 import { cn } from "@/lib/utils"
 
 type DocPageProps = {
@@ -18,6 +20,7 @@ export default function DocPage({ href, children }: DocPageProps) {
 
   return (
     <div className="mx-auto w-full max-w-3xl px-5 py-12 md:px-8 md:py-16">
+      <JsonLd data={docsGraph(href)} />
       <header>
         <h1 className="font-display text-[2.25rem] leading-[1.05] font-semibold tracking-[-0.035em] text-ink md:text-[2.75rem]">
           {entry.title}

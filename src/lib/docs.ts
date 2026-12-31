@@ -125,5 +125,6 @@ export function docsMetadata(href: string): Metadata {
     title: href === "/docs" ? "Docs" : `${entry.title} · Docs`,
     description: entry.description,
     path: href,
+    markdown: `${href}.md`,
   })
 }

@@ -49,3 +49,8 @@ CLAUDE.md
 .claude/settings.local.json
 .vercel
 .gstack/
+
+# generated after the build by tools/llms/build.mjs
+/public/llms-full.txt
+/public/docs.md
+/public/docs/
