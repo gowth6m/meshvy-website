@@ -14,6 +14,7 @@ const columns = [
       { label: "Any model", href: "#models" },
       { label: "Built for Mac", href: "#mac" },
       { label: "Safety", href: "#safety" },
+      { label: "FAQ", href: "#faq" },
       { label: "Install", href: "#install" },
     ],
   },
@@ -22,6 +23,7 @@ const columns = [
     links: [
       { label: "GitHub", href: site.repo, external: true },
       { label: "Docs", href: site.docs },
+      { label: "llms.txt", href: "/llms.txt" },
       { label: "Changelog", href: site.changelog, external: true },
       { label: "Releases", href: site.releases, external: true },
       { label: "Licence", href: site.licence, external: true },

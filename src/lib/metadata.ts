@@ -16,20 +16,26 @@ type PageMetadataOptions = {
   title?: string
   description?: string
   path: string
+  /** A plain-markdown copy of the page, for AI assistants (see tools/llms). */
+  markdown?: string
 }
 
 // Every page sets its own share title and URL; the root layout holds the rest.
 export function pageMetadata({
   title,
-  description = site.description,
+  description = site.summary,
   path,
+  markdown,
 }: PageMetadataOptions): Metadata {
   const shareTitle = title ? `${title} · ${site.name}` : siteTitle
 
   return {
     ...(title && { title }),
     description,
-    alternates: { canonical: path },
+    alternates: {
+      canonical: path,
+      ...(markdown && { types: { "text/markdown": markdown } }),
+    },
     openGraph: {
       type: "website",
       url: path,

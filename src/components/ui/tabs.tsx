@@ -79,9 +79,15 @@ function TabsContent({
   ...props
 }: React.ComponentProps<typeof TabsPrimitive.Content>) {
   return (
+    // Mounted even when not selected and hidden with CSS, so a closed
+    // tab's text is still in the HTML for search engines and AI crawlers.
     <TabsPrimitive.Content
+      forceMount
       data-slot="tabs-content"
-      className={cn("flex-1 text-sm outline-none", className)}
+      className={cn(
+        "flex-1 text-sm outline-none data-[state=inactive]:hidden",
+        className
+      )}
       {...props}
     />
   )
